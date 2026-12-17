@@ -1,0 +1,10 @@
+{
+  "name": "@valulu/bignumber",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.ts",
+  "dependencies": {
+    "@valulu/enums": "workspace:*",
+    "bignumber.js": "9.1.2"
+  }
+}

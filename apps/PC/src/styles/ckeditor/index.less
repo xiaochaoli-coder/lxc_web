@@ -1,0 +1,426 @@
+@import '../mixin.less';
+
+.post-ck-editor {
+  .ck-editor {
+    .ck-editor__top {
+      display: none !important;
+    }
+    .ck-editor__main {
+      background-color: var(--v-bg-50);
+      .ck-content {
+        min-height: 100px;
+        background-color: var(--v-bg-50) !important;
+        font-family: 'Outfit', 'HarmonyOS Sans SC';
+        color: var(--v-text-600);
+        &.ck-blurred {
+          border: none !important;
+        }
+        &.ck-focused {
+          border: none !important;
+          box-shadow: none !important;
+        }
+        .mention {
+          color: var(--v-text-brand-1);
+          background-color: transparent !important;
+        }
+        .coin-item {
+          color: var(--v-text-brand-1);
+          background-color: transparent !important;
+        }
+      }
+    }
+  }
+}
+
+.app-post-edit__editor,
+.article-ck-editor {
+  &.post-ck-editor {
+    .ck-editor {
+      .ck-editor__main {
+        background-color: var(--v-bg-000) !important;
+        .ck-content {
+          background-color: var(--v-bg-000) !important;
+        }
+      }
+    }
+  }
+}
+
+.article-ck-editor {
+  &.post-ck-editor {
+    .ck-editor {
+      .ck-editor__main {
+        .ck-content {
+          min-height: 400px !important;
+          padding: 0px 6px !important;
+        }
+      }
+    }
+  }
+}
+table {
+  border-color: var(--v-border-200) !important;
+  td {
+    border-color: var(--v-border-200) !important;
+  }
+}
+.rich-text-editor-wrapper {
+  .ck-editor {
+    .ck-editor__top {
+      background-color: transparent !important;
+      .ck-sticky-panel__content {
+        border: none !important;
+        &.ck-sticky-panel__content_sticky {
+          top: 35px !important;
+        }
+      }
+      .ck-toolbar {
+        background-color: transparent !important;
+      }
+      .insert-mention-toolbar-button .ck-icon {
+        width: 24px;
+        height: 24px;
+      }
+    }
+    .ck-editor__main {
+      background-color: transparent !important;
+      .ck-content {
+        background-color: transparent !important;
+        font-family: 'Outfit', 'HarmonyOS Sans SC';
+        color: inherit;
+        font-size: 16px;
+        overflow: hidden;
+        padding-bottom: 40px;
+        &.ck-blurred {
+          border: none !important;
+        }
+        &.ck-focused {
+          border: none !important;
+          box-shadow: none !important;
+        }
+        .mention {
+          color: var(--v-text-brand-1);
+          background-color: transparent !important;
+        }
+        ul,
+        ol {
+          li {
+            list-style-position: outside !important;
+            margin-left: 36px !important;
+          }
+        }
+      }
+    }
+    .ck-media__wrapper {
+      video {
+        pointer-events: all !important;
+        /* Chromium/WebKit：隐藏原生控件栏右侧「⋯」溢出菜单（非标准，随浏览器可能变化） */
+        &::-webkit-media-controls-overflow-button {
+          display: none !important;
+        }
+      }
+    }
+  }
+  table {
+    border-color: var(--v-border-200) !important;
+    td {
+      border-color: var(--v-border-200) !important;
+    }
+  }
+  &.is-readonly {
+    .ck-editor__top {
+      display: none !important;
+    }
+    .ck-content {
+      padding-bottom: 0 !important;
+    }
+    .ck-widget_selected {
+      outline: none !important;
+    }
+    .ck-editor__nested-editable_focused {
+      outline: none !important;
+      background: transparent !important;
+    }
+    .ck-widget__selection-handle {
+      display: none !important;
+    }
+  }
+}
+.comment-ck-editor {
+  .ck-editor {
+    min-height: var(--editor-min-height, 100px);
+    .ck-editor__top {
+      display: none !important;
+    }
+    .ck-editor__main {
+      min-height: var(--editor-min-height, 100px);
+      .ck-content {
+        min-height: var(--editor-min-height, 100px);
+        font-family: 'Outfit', 'HarmonyOS Sans SC';
+        color: var(--v-text-600);
+        background-color: transparent !important;
+        &.ck-blurred {
+          border: none !important;
+        }
+        &.ck-focused {
+          border: none !important;
+          box-shadow: none !important;
+        }
+        .mention {
+          color: var(--v-text-brand-1);
+          background-color: transparent !important;
+        }
+      }
+    }
+  }
+}
+.ck-editor {
+  .ck-content {
+    white-space: pre-wrap !important;
+  }
+}
+.ck-body-wrapper {
+  .ck-powered-by-balloon {
+    display: none !important;
+  }
+  .ck.ck-balloon-panel.ck-balloon-panel_visible {
+    z-index: 100009 !important;
+  }
+}
+// App 端提及改在 footer 展示，隐藏光标旁默认 balloon
+.ck-mention-balloon:has(.app-coin-mention-item),
+.ck-mention-balloon:has(.app-topic-mention-item) {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+// PC balloon 面板样式
+.ck-mention-balloon {
+  border: 1px solid var(--v-border-200) !important;
+  box-shadow:
+    0 6px 30px 5px rgba(0, 0, 0, 0.05),
+    0 16px 24px 2px rgba(0, 0, 0, 0.04),
+    0 8px 10px -5px rgba(0, 0, 0, 0.08);
+  .ck-mentions {
+    .scrollbar();
+  }
+}
+
+// balloon 与 App footer 列表共用提及条目样式
+.ck-mention-balloon,
+.app-mention-picker {
+  .coin-mention-item,
+  .app-coin-mention-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    cursor: pointer;
+    gap: 32px;
+    &.ck-on {
+      background-color: var(--v-bg-100) !important;
+    }
+    .coin-mention-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      .coin-mention-item-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+    }
+    .coin-mention-item-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      .coin-mention-item-name {
+        font-size: 14px;
+        color: var(--v-text-500);
+        max-width: 100px;
+        .text-overflow-ellipsis(1);
+      }
+      .coin-mention-item-symbol {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--v-text-950);
+      }
+    }
+    .coin-mention-item-market-cap {
+      font-size: 14px;
+      color: var(--v-text-500);
+    }
+  }
+  .app-coin-mention-item {
+    gap: 0px !important;
+    margin-bottom: 12px !important;
+    .coin-mention-item-left {
+      .coin-mention-item-icon {
+        width: 28px !important;
+        height: 28px !important;
+      }
+    }
+    .coin-mention-item-info {
+      .coin-mention-item-name {
+        font-size: 14px !important;
+        max-width: 175px !important;
+      }
+      .coin-mention-item-symbol {
+        font-size: 14px !important;
+      }
+    }
+    .coin-mention-item-market-cap {
+      font-size: 14px !important;
+    }
+  }
+  .topic-mention-item,
+  .app-topic-mention-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    gap: 32px;
+    &.ck-on {
+      background-color: var(--v-bg-100) !important;
+    }
+    .topic-mention-item-name {
+      flex: 1;
+      min-width: 0;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--v-text-950);
+      .text-overflow-ellipsis(1);
+    }
+    .topic-mention-item-heat {
+      flex-shrink: 0;
+      font-size: 16px;
+      color: var(--v-text-500);
+    }
+  }
+  .app-topic-mention-item {
+    justify-content: space-between;
+    gap: 24px !important;
+    .topic-mention-item-name {
+      max-width: 175px !important;
+      font-size: 14px !important;
+    }
+    .topic-mention-item-heat {
+      font-size: 14px !important;
+    }
+  }
+}
+.coin-item {
+  color: var(--v-text-brand-1);
+}
+.topic-item {
+  color: var(--v-text-brand-1);
+}
+
+/* 动态 HTML（帖子正文、评论、通知等）里的原生 video，与编辑器内一致隐藏「⋯」 */
+.post-content video::-webkit-media-controls-overflow-button,
+.comment-wrapper .comment-content-text video::-webkit-media-controls-overflow-button,
+.notice-list-item .paragraph video::-webkit-media-controls-overflow-button {
+  display: none !important;
+}
+
+// CKEditor 主题：与 @valulu/color 语义变量一致，挂在与 light/dark 相同的选择器上（--v-* 在 body / .value-scan 上，:root 无法解析）
+// 主色 HSL 与 primitives 品牌蓝 rgb(61,106,242) 接近，供 hsla(var(--ck-color-focus-border-coordinates), …) 使用
+.value-scan.light,
+[v-theme='light'] body,
+.value-scan.dark,
+[v-theme='dark'] body {
+  --ck-color-base-foreground: var(--v-bg-50);
+  --ck-color-base-background: var(--v-bg-000);
+  --ck-color-base-border: var(--v-border-300);
+  --ck-color-base-action: var(--v-bg-brand-1);
+  --ck-color-base-focus: var(--v-state-brand-1-400);
+  --ck-color-base-text: var(--v-text-950);
+  --ck-color-base-active: var(--v-text-brand-1);
+  --ck-color-base-active-focus: var(--v-state-brand-1-600);
+  --ck-color-base-error: var(--v-state-error-500);
+
+  --ck-color-focus-border-coordinates: 221, 87%, 59%;
+  --ck-color-focus-border: var(--v-border-brand-1);
+  --ck-color-focus-outer-shadow: var(--v-state-brand-1-100);
+  --ck-color-focus-disabled-shadow: var(--v-primitive-alpha-brand-primary-500-24);
+  --ck-color-focus-error-shadow: var(--v-primitive-alpha-red-500-24);
+  --ck-color-text: var(--ck-color-base-text);
+  --ck-color-shadow-drop: var(--v-mask-24);
+  --ck-color-shadow-drop-active: var(--v-mask-64);
+  --ck-color-shadow-inner: var(--v-overlay-700);
+
+  --ck-color-button-default-background: transparent;
+  --ck-color-button-default-hover-background: var(--v-bg-100);
+  --ck-color-button-default-active-background: var(--v-bg-150);
+  --ck-color-button-default-disabled-background: transparent;
+
+  --ck-color-button-on-background: var(--v-state-brand-1-50);
+  --ck-color-button-on-hover-background: var(--v-state-brand-1-100);
+  --ck-color-button-on-active-background: var(--v-state-brand-1-100);
+  --ck-color-button-on-disabled-background: var(--v-bg-100);
+  --ck-color-button-on-color: var(--v-text-brand-1);
+
+  --ck-color-button-action-background: var(--ck-color-base-action);
+  --ck-color-button-action-hover-background: var(--v-state-brand-1-600);
+  --ck-color-button-action-active-background: var(--v-state-brand-1-700);
+  --ck-color-button-action-disabled-background: var(--v-state-brand-1-300);
+  --ck-color-button-action-text: var(--v-static-white);
+
+  --ck-color-button-save: var(--v-state-success-600);
+  --ck-color-button-cancel: var(--v-state-error-500);
+
+  --ck-color-switch-button-off-background: var(--v-icon-500);
+  --ck-color-switch-button-off-hover-background: var(--v-icon-600);
+  --ck-color-switch-button-on-background: var(--ck-color-button-action-background);
+  --ck-color-switch-button-on-hover-background: var(--ck-color-button-action-hover-background);
+  --ck-color-switch-button-inner-background: var(--ck-color-base-background);
+  --ck-color-switch-button-inner-shadow: var(--v-overlay-700);
+
+  --ck-color-dropdown-panel-background: var(--ck-color-base-background);
+  --ck-color-dropdown-panel-border: var(--ck-color-base-border);
+
+  --ck-color-dialog-background: var(--v-bg-dialog-000);
+  --ck-color-dialog-form-header-border: var(--v-border-200);
+
+  --ck-color-input-background: var(--ck-color-base-background);
+  --ck-color-input-border: var(--ck-color-base-border);
+  --ck-color-input-error-border: var(--ck-color-base-error);
+  --ck-color-input-text: var(--ck-color-base-text);
+  --ck-color-input-disabled-background: var(--v-bg-100);
+  --ck-color-input-disabled-border: var(--v-border-200);
+  --ck-color-input-disabled-text: var(--v-text-400);
+
+  --ck-color-list-background: var(--ck-color-base-background);
+  --ck-color-list-button-hover-background: var(--ck-color-button-default-hover-background);
+  --ck-color-list-button-on-background: var(--v-bg-brand-1);
+  --ck-color-list-button-on-background-focus: var(--v-bg-brand-1);
+  --ck-color-list-button-on-text: var(--v-static-white);
+
+  --ck-color-panel-background: var(--ck-color-base-background);
+  --ck-color-panel-border: var(--ck-color-base-border);
+
+  --ck-color-toolbar-background: var(--ck-color-base-background);
+  --ck-color-toolbar-border: var(--ck-color-base-border);
+
+  --ck-color-tooltip-background: var(--v-text-800);
+  --ck-color-tooltip-text: var(--v-bg-000);
+
+  --ck-color-engine-placeholder-text: var(--v-text-500);
+
+  --ck-color-upload-bar-background: var(--v-state-brand-1-400);
+
+  --ck-color-link-default: var(--v-text-brand-1);
+  --ck-color-link-selected-background: var(--v-alpha-primary);
+  --ck-color-link-fake-selection: var(--v-overlay-brand-1);
+
+  --ck-color-highlight-background: var(--v-state-yellow-300);
+
+  --ck-color-light-red: var(--v-state-error-100);
+
+  --ck-color-labeled-field-label-background: var(--v-bg-000);
+}

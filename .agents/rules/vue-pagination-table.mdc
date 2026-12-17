@@ -1,0 +1,86 @@
+---
+description: Vue 分页表格页面规范（usePagination + Table），依赖 vue-conventions
+globs: "**/*.vue"
+alwaysApply: false
+---
+
+# Vue 分页表格页面规范
+
+适用于使用 **alova 的 `usePagination`** 与 **`@/components/Table`** 的分页表格页面。此类页面的 `<script setup>` 在遵循 [vue-conventions](vue-conventions.mdc) 基础上，按以下顺序组织代码：
+
+1. **props / defineModel / emit**（若有，按 vue-conventions 顺序）
+2. **筛查参数**（若有，如 `queryParams`，通常为 `reactive`）
+3. **排序参数**（若有，如 `sorter`，通常为 `ref`）
+4. **usePagination** 分页请求 hook
+5. **watch** 监听查询参数变化触发 `reload`
+6. **表头 columns**（`computed`）
+7. **其他业务代码**（如下拉选项、其他请求、函数等）
+8. **defineExpose**（若有，放最后）
+
+```vue
+<script setup lang="ts">
+import type { Column } from '@/components/Table'
+import { api_page } from '@valulu/api/xxx'
+import { usePagination } from 'alova/client'
+import Table from '@/components/Table'
+
+// 1. props / defineModel / emit（若有）
+// interface Props { ... }
+// const props = withDefaults(defineProps<Props>(), { ... })
+
+// 2. 筛查参数（若有）
+const queryParams = reactive<{ name?: string }>({ name: void 0 })
+
+// 3. 排序参数（若有）
+const sorter = ref({ column: 'createTime', asc: false })
+
+// 4. usePagination
+const { loading, data, page, pageSize, total, reload } = usePagination(
+  (page, pageSize) =>
+    api_page({
+      page,
+      pageSize,
+      order: [sorter.value],
+      ...queryParams
+    }),
+  {
+    initialData: { total: 0, data: [] },
+    initialPageSize: 10,
+    data: (response: any) => response.list
+  }
+)
+
+// 5. watch 监听查询参数变化
+watch(queryParams, reload, { deep: true })
+
+// 6. 表头 columns
+const columns = computed<Array<Column>>(() => [
+  { title: '列名', dataIndex: 'field', align: 'left' }
+])
+
+// 7. 其他业务代码
+function handleAction() { ... }
+
+// 8. defineExpose（若有）
+defineExpose({ refresh: reload })
+</script>
+
+<template>
+  <Table
+    v-model:page="page"
+    v-model:page-size="pageSize"
+    v-model:sorter="sorter"
+    :data
+    :columns
+    :total
+    :loading
+    @reload="reload"
+  />
+</template>
+```
+
+## 说明
+
+- 筛查参数、排序参数需在 `usePagination` 之前声明，因为 handler 内会引用它们。
+- `watch(queryParams, reload)` 使筛选条件变化时自动刷新列表。
+- 无筛查/排序时，可省略对应声明，仅保留 `usePagination` 及后续逻辑。

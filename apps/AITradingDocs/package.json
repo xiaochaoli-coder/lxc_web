@@ -1,0 +1,32 @@
+{
+  "name": "@valulu/ai-trading-docs",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "init": "npx vitepress init",
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "build:development": "vitepress build --mode development",
+    "build:preProduction": "vitepress build --mode preProduction",
+    "build:production": "vitepress build --mode production",
+    "preview": "vitepress preview",
+    "deploy:development": "pnpm build:development && pnpm exec tsx scripts/deploy.ts",
+    "deploy:preProduction": "pnpm build:preProduction && pnpm exec tsx scripts/deploy.ts",
+    "deploy:production": "pnpm build:production && pnpm exec tsx scripts/deploy.ts"
+  },
+  "dependencies": {
+    "@valulu/color": "workspace:*",
+    "@valulu/config": "workspace:*",
+    "vite": "^7.3.1",
+    "vue": "^3.5.27"
+  },
+  "devDependencies": {
+    "@types/ssh2-sftp-client": "^9.0.4",
+    "ssh2-sftp-client": "^11.0.0",
+    "vitepress": "2.0.0-alpha.16"
+  }
+}

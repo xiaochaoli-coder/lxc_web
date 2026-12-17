@@ -1,0 +1,20 @@
+export default {
+  title: '支持',
+  tip: '遇到问题？欢迎留言并随时联系支持团队！',
+  questionTip: '请简要描述您的问题，并留下联系方式， 我们将尽快给您回复。',
+  uploadImage: '上传图片',
+  uploadTip: '请上传图片',
+  takePhoto: '拍摄',
+  chooseFromAlbum: '从相册选择',
+  contact: '联系方式',
+  contactTip: '留下您的邮箱，我们将第一时间给您反馈',
+  submit: '提交',
+  cancel: '取消',
+  uploadLimit: '最多只能上传{0}张图片!',
+  uploadSize: '图片"{0}"大小不能超过 {1}MB!',
+  uploadFailed: '"{0}"上传失败，请重试',
+  uploadedMustBePicture: '上传的文件必须是图片',
+  questionCheck: '请填写问题描述',
+  contactCheck: '请填写联系方式',
+  contactMailCheck: '邮箱格式不正确，请重新输入'
+}

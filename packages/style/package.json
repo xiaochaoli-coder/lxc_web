@@ -1,0 +1,10 @@
+{
+  "name": "@valulu/style",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "main": "index.less",
+  "scripts": {
+    "build": "node script/build.js"
+  }
+}

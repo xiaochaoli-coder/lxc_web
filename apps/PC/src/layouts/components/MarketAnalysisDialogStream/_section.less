@@ -1,0 +1,62 @@
+@import '@valulu/style/mixins.less';
+
+.mas-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mas-section-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  min-width: 0;
+
+  .mas-section-header & {
+    flex: 1;
+  }
+
+  &__main {
+    .text-caption-1b();
+    color: var(--v-text-950);
+  }
+
+  &__sub {
+    .text-caption-2();
+    color: var(--v-text-500);
+  }
+
+  &__dot {
+    .text-caption-2();
+    color: var(--v-text-500);
+  }
+}
+
+.mas-surface {
+  background: var(--v-bg-50);
+  padding: 12px;
+}
+
+.mas-filter-bar {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+  align-items: center;
+
+  &__btn {
+    padding: 4px 12px;
+    border: none;
+    background: var(--v-bg-50);
+    cursor: pointer;
+    .text-caption-2();
+    color: var(--v-text-600);
+
+    &--active {
+      background: var(--v-bg-brand-1);
+      color: var(--v-text-000);
+    }
+  }
+}

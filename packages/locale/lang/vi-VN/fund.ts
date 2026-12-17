@@ -1,0 +1,22 @@
+export default {
+  fund: 'Thống kê dòng tiền',
+  fundMain: 'Vốn chủ lực',
+  fundHist: 'Lịch sử dòng tiền',
+  fundHistTip: 'Thống kê dòng ròng theo chu kỳ. Có thể chọn thời gian cập nhật từ danh sách thả xuống.',
+  fundHistTip2: '(24H,1D) thể hiện dòng ròng hàng ngày trong 100 ngày<br />(1H,1H) thể hiện dòng ròng mỗi giờ trong 100 giờ<br />(24H,1H) thể hiện thay đổi tích lũy mỗi giờ trong 100 giờ',
+  fundHistTip3: '(24H,1D) thể hiện khối lượng giao dịch hàng ngày trong 100 ngày<br />(1H,1H) thể hiện khối lượng giao dịch mỗi giờ trong 100 giờ<br />(24H,1H) thể hiện thay đổi khối lượng mỗi giờ trong 100 giờ',
+  fundHistGuide: 'Thống kê dòng ròng theo chu kỳ. Có thể chọn thời gian cập nhật từ danh sách thả xuống. Hỗ trợ xem dòng ròng Spot và Futures từ 5 phút đến 90 ngày, tùy chỉnh chu kỳ hiển thị để theo dõi biến động vốn trên thị trường CEX, thể hiện mối quan hệ giữa biến động vốn và giá token.',
+  volumeHist: 'Lịch sử khối lượng giao dịch',
+  volumeHistTip: 'Thống kê khối lượng giao dịch theo chu kỳ. Có thể chọn thời gian cập nhật từ danh sách thả xuống.',
+  volumeHistGuide: 'Thống kê khối lượng giao dịch theo chu kỳ. Có thể chọn thời gian cập nhật từ danh sách thả xuống. Hỗ trợ xem khối lượng Spot và Futures từ 5 phút đến 90 ngày, tùy chỉnh chu kỳ hiển thị để theo dõi biến động vốn trên thị trường CEX, thể hiện mối quan hệ giữa biến động vốn và giá token.',
+  fundVolumeHist: 'Lịch sử dòng tiền và khối lượng',
+  fundCategories: 'Thống kê phân loại dòng tiền theo phân khúc',
+  fundCategoriesTitle: 'Thống kê dòng tiền tiền điện tử',
+  netInflowStatisticHistory: 'Lịch sử thống kê dòng ròng',
+  top10: 'AI theo dõi thời gian thực token có ưu thế vốn. Không phải lời khuyên đầu tư, hãy tự theo dõi biến động vốn và thị trường.',
+  top1024HIn: 'Token ưu thế vốn trong tín hiệu ngắn hạn',
+  top1024HOut: 'Token ưu thế vốn trong tín hiệu xu hướng',
+  netInflowOutflow: 'Dòng ròng vào/ra',
+  volume: 'Khối lượng giao dịch',
+  fundHistoryTip: 'Thời gian kết thúc thống kê dòng tiền, UTC+8'
+}

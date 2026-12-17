@@ -1,0 +1,82 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+/.pnpm-store/
+.pnpm-store/
+.DS_Store
+dist
+dist-ssr
+coverage
+*.local
+.prettierrc.json
+
+/cypress/videos/
+/cypress/screenshots/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.prettierrc
+
+*.tsbuildinfo
+
+# 自动生成类型文件
+/apps/mobile/src/types/asyncComponent.d.ts
+/apps/mobile/src/types/asyncImport.d.ts
+/apps/mobile/src/types/autoImports.d.ts
+/apps/mobile/src/types/components.d.ts
+/apps/mobile/src/types/pages.d.ts
+
+/apps/PC/src/types/autoImports.d.ts
+/apps/PC/src/types/components.d.ts
+
+# 打包相关
+/apps/mobile/unpackage/resources
+/apps/mobile/unpackage/release
+
+# Android Studio 打包配置
+/apps/mobile/HBuilder-Integrate-AS/build/
+/apps/mobile/HBuilder-Integrate-AS/.gradle/
+/apps/mobile/HBuilder-Integrate-AS/local.properties
+/apps/mobile/HBuilder-Integrate-AS/.idea/
+/apps/mobile/HBuilder-Integrate-AS/*.iml
+/apps/mobile/HBuilder-Integrate-AS/**/**.iml
+/apps/mobile/HBuilder-Integrate-AS/simpleDemo/build/
+/apps/mobile/HBuilder-Integrate-AS/simpleDemo/release/
+/apps/mobile/HBuilder-Integrate-AS/simpleDemo/src/main/assets/apps/
+
+# VitePress 开发/构建缓存
+/apps/skillDocs/.vitepress/cache/
+/apps/skillDocs/.vitepress/types/autoImports.d.ts
+/apps/skillDocs/.vitepress/types/components.d.ts
+
+# skillDocs 默认 incoming：仅跟踪 .gitkeep 占位，其下文件一律不提交
+/apps/skillDocs/docs/newMds/**
+!/apps/skillDocs/docs/newMds/.gitkeep
+
+# AITradingDocs VitePress 开发/构建缓存
+/apps/AITradingDocs/.vitepress/cache/
+/apps/AITradingDocs/.vitepress/types/autoImports.d.ts
+/apps/AITradingDocs/.vitepress/types/components.d.ts
+
+# AITradingDocs 默认 incoming：仅跟踪 .gitkeep 占位，其下文件一律不提交
+/apps/AITradingDocs/docs/newMds/**
+!/apps/AITradingDocs/docs/newMds/.gitkeep
+
+# AI 工具目录联结（junction）：内容统一由 .agents/ 管理，克隆后运行 scripts/link-agent-dirs.ps1
+/.cursor/
+/.claude/
+/temporary/

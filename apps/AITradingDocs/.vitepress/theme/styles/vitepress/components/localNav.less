@@ -1,0 +1,9 @@
+/**
+ * 顶栏 VPLocalNav 在宽度 <1280px 时会显示「本页目录」下拉；右侧 aside 大纲仅在 ≥1280px 出现（与默认主题断点一致）。
+ * 去掉窄屏重复入口，仅保留宽屏右侧本页目录。
+ */
+@media (max-width: 1279px) {
+  .VPLocalNav .VPLocalNavOutlineDropdown {
+    display: none !important;
+  }
+}

@@ -1,0 +1,21 @@
+export default {
+  me: 'Cá nhân',
+  voice: 'Nhắc nhở bằng âm thanh',
+  lang: 'Ngôn ngữ',
+  theme: 'Cài đặt chủ đề',
+  terms: 'Điều khoản sử dụng',
+  privacy: 'Chính sách bảo mật',
+  contact: 'Liên hệ chúng tôi',
+  update: 'Kiểm tra cập nhật',
+  logout: 'Đăng xuất',
+  invite: 'Mời',
+  inviteCode: 'Mã mời',
+  myLink: 'Liên kết mời',
+  totalFriends: 'Tổng số bạn bè',
+  myReferrals: 'Thành tích của tôi',
+  friendName: 'Tên bạn bè',
+  referralTime: 'Thời gian giới thiệu',
+  alertSettings: 'Cài đặt cảnh báo',
+  latestVersion: 'Đã là phiên bản mới nhất',
+  about: 'Về chúng tôi'
+}

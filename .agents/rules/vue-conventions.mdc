@@ -1,0 +1,134 @@
+---
+description: Vue 规范：模板、class 绑定、UnoCSS、模板 ref 与 JSX 约定
+globs: "**/*.vue, **/*.tsx, **/*.jsx"
+alwaysApply: true
+---
+
+# Vue 规范
+
+## script setup 代码顺序
+
+在 `<script setup>` 中，按以下顺序组织代码：
+
+1. **props**（若有，`defineProps`）
+2. **defineModel**（若有）
+3. **emit**（若有，`defineEmits`）
+4. **其他逻辑**（ref、computed、watch、函数等）
+5. **defineExpose**（若有，放最后）
+
+```vue
+<script setup lang="ts">
+// 1. props（若有）
+interface Props { ... }
+
+const props = withDefaults(defineProps<Props>(), { ... })
+
+// 2. defineModel（若有）
+const model = defineModel<string>()
+
+// 3. emit
+const emit = defineEmits<{ success: [] }>()
+
+// 4. 其他逻辑
+const count = ref(0)
+function handleClick() { ... }
+
+// 5. defineExpose（若有）
+defineExpose({ ... })
+</script>
+```
+
+**分页表格页面**（使用 `usePagination` + `@/components/Table`）另有 [vue-pagination-table](vue-pagination-table.mdc) 规范，需按筛查参数、排序参数、usePagination、watch、表头、其他逻辑的顺序组织。
+
+## 组件/元素句柄使用 useTemplateRef（Vue 3.5+）
+
+需要获取模板中组件或 DOM 的 ref 时，一律使用 Vue 3.5 提供的 `useTemplateRef`，避免手写 `ref(null)` 并依赖变量名与模板 `ref` 字符串一致。
+
+- **写法**：`const xxxRef = useTemplateRef<类型>('模板 ref 名')`，模板中对应 `ref="模板 ref 名"`。
+- **类型**：组件用 `InstanceType<typeof Component>`，DOM 用 `HTMLDivElement` 等。
+- **好处**：类型安全、不依赖变量名与 ref 字符串一致、与 Vue 最新 API 对齐。
+
+```vue
+<script setup lang="ts">
+import Child from './Child.vue'
+
+const childRef = useTemplateRef<InstanceType<typeof Child>>('child')
+const inputRef = useTemplateRef<HTMLInputElement>('input')
+
+function handleClick() {
+  childRef.value?.doSomething?.()
+  inputRef.value?.focus()
+}
+</script>
+
+<template>
+  <Child ref="child" />
+  <input ref="input" />
+</template>
+```
+
+```vue
+<!-- ❌ 避免：手写 ref(null) 且需保持变量名与 ref 字符串一致 -->
+<script setup>
+const childRef = ref(null)
+</script>
+<template>
+  <Child ref="childRef" />
+</template>
+```
+
+## 简单样式优先用 UnoCSS
+
+项目支持 UnoCSS，当仅需单个或少量原子样式（如 `padding`、`margin`、`gap`、`flex` 等）时，直接用 UnoCSS 工具类，避免新增自定义 class 和写 CSS。
+
+```vue
+<!-- ✅ 用 UnoCSS -->
+<div class="p-8px">...</div>
+<div class="flex items-center gap-4px">...</div>
+
+<!-- ❌ 自定义 class + CSS -->
+<div class="my-wrap">...</div>
+```
+```css
+.my-wrap { padding: 8px; }
+```
+
+## 简单单 class 条件绑定
+
+当仅根据一个布尔条件切换单个 class 时，使用 `condition && 'class-name'` 的写法，而非对象形式。
+
+```vue
+<!-- ✅ 简洁 -->
+<Component :class="visible && 'expanded'" />
+<Component :class="isActive && 'active'" />
+
+<!-- ❌ 冗余 -->
+<Component :class="{ 'expanded': visible }" />
+<Component :class="{ 'active': isActive }" />
+```
+
+对象形式 `{ 'class-name': condition }` 仅在需要**多个条件 / 多个 class** 时使用。
+
+## JSX/TSX 优先于 h 函数
+
+项目支持 JSX/TSX，在需要动态创建 VNode 时（如插槽内容、render 函数等），优先使用 JSX/TSX，避免使用 `h()` 函数。
+
+```tsx
+// ✅ 使用 JSX
+function createSlot() {
+  return (
+    <div class="wrap">
+      <Button onClick={handleClick}>确定</Button>
+    </div>
+  )
+}
+
+// ❌ 使用 h 函数
+function createSlot() {
+  return h('div', { class: 'wrap' }, [
+    h(Button, { onClick: handleClick }, () => '确定')
+  ])
+}
+```
+
+JSX 更直观、易读，也更便于维护。在 `.vue` 文件中使用 JSX 时，将 `script` 的 `lang` 设为 `tsx` 或 `jsx`。

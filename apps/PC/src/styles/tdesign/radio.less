@@ -1,0 +1,31 @@
+.value-scan {
+}
+
+.t-radio {
+  &.t-is-checked {
+    .t-radio__input {
+      border: 4px solid var(--v-icon-brand-1);
+      &::after {
+        background-color: var(--v-bg-000);
+      }
+    }
+  }
+  &.t-is-disabled {
+    .t-radio__input {
+      background-color: var(--v-bg-200);
+      border-color: var(--v-bg-200);
+    }
+    &.t-is-checked {
+      .t-radio__input {
+        border-color: var(--v-bg-200);
+        &::after {
+          background-color: var(--v-bg-000);
+        }
+      }
+    }
+  }
+}
+
+.t-radio__input {
+  border: 2px solid var(--v-border-200);
+}

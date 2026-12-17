@@ -1,0 +1,33 @@
+@import 'ress/ress.css';
+@import 'font';
+@import '@valulu/color/style';
+@import 'tdesign/index';
+@import 'ckeditor/index';
+@import 'mixin';
+
+body {
+  background-color: var(--v-bg-000);
+  color: var(--v-text-950);
+  font-family: 'Outfit', 'HarmonyOS Sans SC', ui-sans-serif, system-ui, sans-serif;
+  .scrollbar();
+}
+
+[v-theme='light'] body {
+  color-scheme: light;
+}
+
+[v-theme='dark'] body {
+  color-scheme: dark;
+}
+
+a {
+  color: var(--v-text-brand-1);
+
+  //&:visited {
+  //  color: var(--v-text-brand-3);
+  //}
+}
+
+li {
+  list-style-position: inside; // 让符号与文本对齐
+}

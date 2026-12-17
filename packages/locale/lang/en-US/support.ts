@@ -1,0 +1,20 @@
+export default {
+  title: 'Support',
+  tip: 'Need help? Leave a message and our support team will get back to you soon.',
+  questionTip: 'Briefly describe your issue and contact info. We’ll reply soon.',
+  uploadImage: 'Upload Image',
+  uploadTip: 'Please upload images',
+  takePhoto: 'Take Photo',
+  chooseFromAlbum: 'Choose from Album',
+  contact: 'Contact Information',
+  contactTip: 'Leave your email and we’ll reply soon.',
+  submit: 'Submit',
+  cancel: 'Cancel',
+  uploadLimit: 'You can upload no more than {0} images.',
+  uploadSize: 'Image "{0}" size must not exceed {1}MB.',
+  uploadFailed: '"{0}" upload failed. Please try again.',
+  uploadedMustBePicture: 'The uploaded file must be an image.',
+  questionCheck: 'Please enter a description of the issue.',
+  contactCheck: 'Please provide your contact information.',
+  contactMailCheck: 'Invalid email address. Please try again.'
+}

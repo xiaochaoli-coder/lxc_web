@@ -1,0 +1,37 @@
+diff --git a/index.js b/index.js
+index ade033b4e8ecddcafbd07aeb7ba992c7654021a0..b249de61582d6e14b9b4052c1824a07512894a96 100644
+--- a/index.js
++++ b/index.js
+@@ -4,9 +4,13 @@ const reverseNames = Object.create(null);
+ 
+ // Create a list of reverse color names
+ for (const name in colorNames) {
+-	if (Object.hasOwn(colorNames, name)) {
+-		reverseNames[colorNames[name]] = name;
+-	}
++    // uni 不支持 es2022
++	// if (Object.hasOwn(colorNames, name)) {
++	// 	reverseNames[colorNames[name]] = name;
++	// }
++    if (Object.prototype.hasOwnProperty.call(colorNames, name)) {
++        reverseNames[colorNames[name]] = name;
++    }
+ }
+ 
+ const cs = {
+@@ -106,9 +110,12 @@ cs.get.rgb = function (string) {
+ 			return [0, 0, 0, 0];
+ 		}
+ 
+-		if (!Object.hasOwn(colorNames, match[1])) {
+-			return null;
+-		}
++		// if (!Object.hasOwn(colorNames, match[1])) {
++		// 	return null;
++		// }
++        if (Object.prototype.hasOwnProperty.call(colorNames, match[1])) {
++            return null;
++        }
+ 
+ 		rgb = colorNames[match[1]];
+ 		rgb[3] = 1;

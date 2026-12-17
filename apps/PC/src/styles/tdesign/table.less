@@ -1,0 +1,70 @@
+.t-table {
+  font-size: 16px;
+
+  th,
+  td {
+    line-height: 24px;
+  }
+  .t-text-ellipsis {
+    line-height: 24px;
+  }
+
+  &__header {
+    tr {
+      background-color: var(--v-bg-50);
+    }
+  }
+
+  // 斑马纹表格
+  &--striped {
+    &:not(.t-table--header-fixed) {
+      > .t-table__content > table > tbody > tr:nth-of-type(odd):not(.t-table__expanded-row) {
+        background-color: var(--v-bg-000);
+      }
+
+      > .t-table__content > table > tbody > tr:nth-of-type(even):not(.t-table__expanded-row) {
+        background-color: @table-highlight-bg-color;
+      }
+
+      > .t-table__content > table > tbody > tr.t-table__row--active:not(.t-table__expanded-row) {
+        background-color: @table-highlight-bg-color--hover;
+      }
+    }
+  }
+
+  // 可悬停表格
+  &--hoverable {
+    tbody {
+      tr {
+        &:hover {
+          background-color: @table-highlight-bg-color--hover;
+        }
+      }
+
+      .t-table__expanded-row:hover {
+        background-color: @table-bg;
+      }
+    }
+  }
+
+  // 紧凑型表格
+  &.t-size-s {
+    font-size: 14px;
+
+    th,
+    td {
+      line-height: 20px;
+    }
+    .t-text-ellipsis {
+      line-height: 20px;
+    }
+  }
+}
+
+.t-table__content--scrollable-to-left .t-table__cell--fixed-left-last::after {
+  border-right: 1px solid var(--v-bg-200);
+}
+
+.t-table__content--scrollable-to-right .t-table__cell--fixed-right-first::after {
+  border-left: 1px solid var(--v-bg-200);
+}

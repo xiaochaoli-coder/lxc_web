@@ -1,0 +1,154 @@
+/**
+ * 与 [AIChatLanding.vue] 起始页布局一致，供 ValueClaw 等复用。
+ */
+@import '@valulu/style/mixins.less';
+@import '@/styles/mixin';
+
+.ai-chat-landing {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ai-chat-landing__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  //padding: 24px 20px 20px;
+  box-sizing: border-box;
+  .scrollbar();
+}
+
+.ai-chat-landing__stack {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.ai-chat-landing__hero {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 4px 4px;
+  overflow: visible;
+}
+
+/** 尾尖同未登录首屏 `.home .bubble`：在盒体底部偏左、clip-path 与 Main.vue 一致 */
+.ai-chat-landing__intro {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  width: 100%;
+  min-height: 0;
+  height: 200px;
+  gap: 0;
+  padding: 12px 8px 8px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.ai-chat-landing__mascot {
+  width: 180px;
+  object-fit: contain;
+}
+
+.ai-chat-landing__bubble {
+  padding: 2px;
+  background: var(--v-bg-brand-1);
+  border-radius: 8px;
+  position: relative;
+  z-index: 0;
+  max-width: min(100%, 300px);
+  flex: 0 1 auto;
+  align-self: flex-start;
+  overflow: visible;
+  .text-caption-2();
+}
+
+.ai-chat-landing__bubble_inner {
+  border-radius: 6px;
+  padding: 8px 12px;
+  position: relative;
+  z-index: 0;
+  background: var(--v-bg-000);
+  overflow: visible;
+}
+
+/** 三行均左对齐，不缩进 */
+.ai-chat-landing__bubble_text {
+  text-align: start;
+}
+
+/**
+ * 【尖角已冻结】与 NotLogin/Main.vue 三角同构；非产品/设计要求勿改下述三角相关属性（见 .cursor/rules/ai-chat-landing-bubble.mdc）
+ */
+.ai-chat-landing__triangle {
+  position: absolute;
+  z-index: 0;
+  top: 100%;
+  left: 16px;
+  width: 16px;
+  height: 16px;
+  background: var(--v-bg-brand-1);
+  clip-path: polygon(0% 0%, 100% 0%, 0% 100%);
+  pointer-events: none;
+}
+
+.ai-chat-landing__triangle_inner {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% - 2px);
+  left: 18px;
+  width: 12px;
+  height: 12px;
+  background: var(--v-bg-000);
+  clip-path: polygon(0% 0%, 100% 0%, 0% 100%);
+  pointer-events: none;
+}
+
+@media (max-width: 420px) {
+  .ai-chat-landing__intro {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .ai-chat-landing__bubble {
+    margin-top: 8px;
+    max-width: 100%;
+  }
+}
+
+[v-theme='dark'] .ai-chat-landing__bubble_inner,
+[v-theme='dark'] .ai-chat-landing__triangle_inner {
+  background: var(--v-bg-brand-1-light);
+}
+
+.dialog-footer {
+  flex-shrink: 0;
+  padding: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+
+  .footer-disclaimer {
+    margin-top: 4px;
+    .text-caption-2();
+    color: var(--v-text-300);
+    text-align: center;
+  }
+}

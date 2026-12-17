@@ -1,0 +1,39 @@
+diff --git a/dist/index.d.ts b/dist/index.d.ts
+index 0d21e8e41af61040125c3a6ef1852f7e8a430713..edd74147f49270e16bb27b42d9e11f9bf8b7a7bc 100644
+--- a/dist/index.d.ts
++++ b/dist/index.d.ts
+@@ -8,6 +8,7 @@ interface TDesignResolverOptions {
+   resolveIcons?: boolean;
+   esm?: boolean;
+   exclude?: FilterPattern;
++  prefix?: string;
+ }
+ declare function TDesignResolver(options?: TDesignResolverOptions): ComponentResolver;
+ //#endregion
+diff --git a/dist/index.js b/dist/index.js
+index 62566324b539f264a5bf19c83b0193c147143093..da31b0c4bc0eb2d4d7a76c27fb3304b5266769eb 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -2371,7 +2371,7 @@ function TDesignResolver(options = {}) {
+ 			};
+ 			const componentMap = resolveComponentMap(library);
+ 			let isTDesignComponent = false;
+-			const importName = resolveImportName(name);
++			const importName = resolveImportName(name, options.prefix);
+ 			if (!importName) return;
+ 			for (const key in componentMap) if (componentMap[key].includes(importName)) {
+ 				isTDesignComponent = true;
+@@ -2384,10 +2384,10 @@ function TDesignResolver(options = {}) {
+ 		}
+ 	};
+ }
+-function resolveImportName(name) {
++function resolveImportName(name, prefix = "t") {
+ 	if (name.endsWith("Plugin")) return name;
+-	if (!name.startsWith("T")) return "";
+-	const componentName = name.slice(1);
++	if (!name.startsWith(prefix)) return "";
++	const componentName = name.slice(prefix.length);
+ 	if (componentName === "Qrcode") return "QRCode";
+ 	if (componentName.startsWith("Typography")) return componentName.slice(10);
+ 	return componentName;

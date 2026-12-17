@@ -1,0 +1,21 @@
+export default {
+  newVersionFound: '发现新版本',
+  newVersion: '新版本',
+  newFeatures: '新增功能',
+  updateNow: '立即更新',
+  jumpBrowserDownload: '跳转到浏览器下载',
+  jumpTestFlightDownload: '去 TestFlight 更新',
+  updateLater: '暂不更新',
+  downloadComplete: '下载完成',
+  downloading: '正在努力下载中...',
+  installing: '正在安装...',
+  downloadFailed: '下载失败',
+  installFailed: '安装失败',
+  parseUpdateLogFailed: '解析更新日志失败',
+  checkUpdateFailed: '检查更新失败',
+  downloadUrlEmpty: '下载地址为空',
+  installPathEmpty: '安装文件路径为空，请先下载',
+  iosNeedAppleId: 'iOS 平台需要提供 appleId',
+  openAppStoreFailed: '打开 App Store 失败',
+  canUpdate: '可更新'
+}

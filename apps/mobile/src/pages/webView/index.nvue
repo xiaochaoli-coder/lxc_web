@@ -1,0 +1,70 @@
+<script setup lang="ts">
+import { ThemeType } from '@valulu/enums'
+import { useAnalyticsPageTrackingStore } from '@/stores/analyticsPageTracking'
+
+definePage({
+  layout: false
+})
+
+const src = ref('')
+
+onLoad(options => {
+  if (!options) return
+  src.value = options.src
+  setTimeout(() => {
+    setTimeout(() => {
+      plus.navigator.setStatusBarStyle(ThemeType.DARK)
+    }, 0)
+  }, 0)
+})
+
+
+
+function onMessage(event: any) {
+  if (event.detail.data[0].action !== 'back') return
+  uni.navigateBack()
+}
+
+const { statusBarHeight, windowWidth, windowHeight } = uni.getSystemInfoSync()
+const webHeight = ref(windowHeight - statusBarHeight)
+
+uni.onKeyboardHeightChange(res => {
+  webHeight.value = windowHeight - statusBarHeight - (res.height ? res.height + 1 : 0)
+})
+
+onUnload(() => {
+  uni.offKeyboardHeightChange()
+})
+
+const webviewStyles = {
+  progress: {
+    color: '#3d6af2'
+  }
+}
+
+const analyticsPageTrackingStore = useAnalyticsPageTrackingStore()
+onShow(() => {
+  analyticsPageTrackingStore.routerTracker.track({
+    urlPath: `/WebView/${src.value.split('?')[0]}`,
+    title: 'WebView'
+  })
+})
+</script>
+
+<template>
+  <view class="web-view" :style="`padding-top: ${statusBarHeight}px;`">
+    <web-view
+        :style="`width: ${windowWidth}px; height: ${webHeight}px`"
+        :webview-styles="webviewStyles"
+        class="web"
+        :src="src"
+        @onPostMessage="onMessage"
+    />
+  </view>
+</template>
+
+<style scoped lang="less">
+.web-view {
+  background: #ffffff;
+}
+</style>

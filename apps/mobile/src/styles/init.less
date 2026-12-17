@@ -1,0 +1,40 @@
+@import 'ress/ress.css';
+@import 'font';
+@import '@valulu/color/style';
+@import '../components/DarkButton/viewTransition'; // 暗黑变化动画，在 uni 中必须在此处导入，组件中会不生效
+@import 'wot/index';
+
+* {
+  touch-action: auto; // 修复警告 Unable to preventDefault inside passive event listener due to target being treated as passive.
+}
+
+body {
+  height: unset; // uni 会默认让 body 高为 100%，导致 #root 无法撑篙 body 的高度
+}
+
+uni-page-body {
+  height: 100%;
+}
+
+#root,
+body {
+  background-color: var(--v-bg-000);
+  transition: all 0.3s;
+}
+
+.value-scan.wd-config-provider {
+  font-family: 'Outfit', 'HarmonyOS Sans SC', ui-sans-serif, system-ui, sans-serif;
+  color: var(--v-text-950);
+}
+
+:root {
+  --tabs-nav-height: 64rpx;
+}
+
+::-webkit-scrollbar {
+  display: none;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent;
+  -webkit-appearance: none;
+}

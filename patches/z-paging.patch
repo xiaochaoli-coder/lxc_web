@@ -1,0 +1,165 @@
+diff --git a/components/z-paging/i18n/en.json b/components/z-paging/i18n/en-US.json
+similarity index 100%
+rename from components/z-paging/i18n/en.json
+rename to components/z-paging/i18n/en-US.json
+diff --git a/components/z-paging/i18n/index.js b/components/z-paging/i18n/index.js
+index de7509c87ba5197b9f5d20ca94a0558c7a8e08a9..a7fb9b8b59e0a1ca6f552a4ac809e0f4cc93d0dd 100644
+--- a/components/z-paging/i18n/index.js
++++ b/components/z-paging/i18n/index.js
+@@ -1,8 +1,11 @@
+-import en from './en.json'
+-import zhHans from './zh-Hans.json'
+-import zhHant from './zh-Hant.json'
++import en_US from './en-US.json'
++import zh_CN from './zh-CN.json'
++import zh_TW from './zh-TW.json'
++import vi_VN from './vi-VN.json'
++
+ export default {
+-	en,
+-	'zh-Hans': zhHans,
+-	'zh-Hant': zhHant
++	'en-US': en_US,
++	'zh-CN': zh_CN,
++	'zh-TW': zh_TW,
++  'vi-VN': vi_VN,
+ }
+diff --git a/components/z-paging/i18n/vi-VN.json b/components/z-paging/i18n/vi-VN.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..07306f89052e91c99b351d0975e0acb71b0ce28c
+--- /dev/null
++++ b/components/z-paging/i18n/vi-VN.json
+@@ -0,0 +1,23 @@
++{	
++	"zp.refresher.default": "Kéo xuống để làm mới",
++	"zp.refresher.pulling": "Thả tay để làm mới ngay",
++	"zp.refresher.refreshing": "Đang làm mới...",
++	"zp.refresher.complete": "Làm mới thành công",
++	"zp.refresher.f2": "Thả tay để vào trang thứ hai",
++  
++	"zp.loadingMore.default": "Chạm để tải thêm",
++	"zp.loadingMore.loading": "Đang tải...",
++	"zp.loadingMore.noMore": "Đã hết dữ liệu",
++	"zp.loadingMore.fail": "Tải thất bại, chạm để thử lại",
++  
++	"zp.emptyView.title": "Không có dữ liệu~",
++	"zp.emptyView.reload": "Tải lại",
++	"zp.emptyView.error": "Xin lỗi, tải thất bại",
++  
++	"zp.refresherUpdateTime.title": "Cập nhật lúc:",
++	"zp.refresherUpdateTime.none": "Không có",
++	"zp.refresherUpdateTime.today": "Hôm nay",
++	"zp.refresherUpdateTime.yesterday": "Hôm qua",
++  
++	"zp.systemLoading.title": "Đang tải..."
++}
+diff --git a/components/z-paging/i18n/zh-Hans.json b/components/z-paging/i18n/zh-CN.json
+similarity index 100%
+rename from components/z-paging/i18n/zh-Hans.json
+rename to components/z-paging/i18n/zh-CN.json
+diff --git a/components/z-paging/i18n/zh-Hant.json b/components/z-paging/i18n/zh-TW.json
+similarity index 100%
+rename from components/z-paging/i18n/zh-Hant.json
+rename to components/z-paging/i18n/zh-TW.json
+diff --git a/components/z-paging/js/modules/i18n.js b/components/z-paging/js/modules/i18n.js
+index 2fd92a5f0830d0da2b19bdb18c925bfe872dae4a..4b1d41340893c41dc75cdf9e7835b22ba50a6e4e 100644
+--- a/components/z-paging/js/modules/i18n.js
++++ b/components/z-paging/js/modules/i18n.js
+@@ -1,22 +1,35 @@
+ // [z-paging]i18n模块
+ import { initVueI18n } from '@dcloudio/uni-i18n'
+ import messages from '../../i18n/index.js'
+-const { t } = initVueI18n(messages)
++const { t, setLocale } = initVueI18n(messages)
+ 
+ import u from '.././z-paging-utils'
+ import c from '.././z-paging-constant'
+ import interceptor from '../z-paging-interceptor'
+ 
+ export default {
++	watch: {
++		locale: {
++			handler(newVal) {
++				setLocale(newVal);
++			},
++			immediate: true
++		}
++	},
+ 	computed: {
++		$t() {
++			this.locale
++			return (...args) => t(...args)
++		},
+ 		finalLanguage() {
+ 			try {
+-				const local = uni.getLocale();
++				const local = this.locale || uni.getLocale();
+ 				const language = this.systemInfo.appLanguage;
+-				return local === 'auto' ? interceptor._handleLanguage2Local(language, this._language2Local(language)) : local;
++				// return local === 'auto' ? interceptor._handleLanguage2Local(language, this._language2Local(language)) : local;
++        return local === 'auto' ? language : local
+ 			} catch (e) {
+ 				// 如果获取系统本地语言异常，则默认返回中文，uni.getLocale在部分低版本HX或者cli中可能报找不到的问题
+-				return 'zh-Hans';
++				return 'en-US';
+ 			}
+ 		},
+ 		// 最终的下拉刷新默认状态的文字
+@@ -38,10 +51,10 @@ export default {
+ 		// 最终的下拉刷新上次更新时间文字
+ 		finalRefresherUpdateTimeTextMap() {
+ 			return {
+-				title: t('zp.refresherUpdateTime.title'),
+-				none: t('zp.refresherUpdateTime.none'),
+-				today: t('zp.refresherUpdateTime.today'),
+-				yesterday: t('zp.refresherUpdateTime.yesterday')
++				title: this.$t('zp.refresherUpdateTime.title'),
++				none: this.$t('zp.refresherUpdateTime.none'),
++				today: this.$t('zp.refresherUpdateTime.today'),
++				yesterday: this.$t('zp.refresherUpdateTime.yesterday')
+ 			};
+ 		},
+ 		// 最终的继续下拉进入二楼文字
+@@ -95,7 +108,7 @@ export default {
+ 			} else if (dataType === '[object String]') {
+ 				return value;
+ 			}
+-			return t(key);
++			return this.$t(key);
+ 		},
+ 		// 系统language转i18n local
+ 		_language2Local(language) {
+diff --git a/components/z-paging/js/z-paging-main.js b/components/z-paging/js/z-paging-main.js
+index e9a78f1faf85693c4db2150d1ef10519b448e1c7..cdb3aa3120dddd5c68ed9719422115d7c9c960d9 100644
+--- a/components/z-paging/js/z-paging-main.js
++++ b/components/z-paging/js/z-paging-main.js
+@@ -205,7 +205,12 @@ export default {
+ 		unit: {
+ 			type: String,
+ 			default: u.gc('unit', 'rpx')
+-		}
++		},
++		// z-paging的语言，支持en、zh-Hans、zh-Hant
++		locale: {
++			type: String,
++			default: u.gc('locale', 'en-US')
++		},
+ 	},
+ 	created() {
+ 		// 组件创建时，检测是否开始加载状态
+diff --git a/types/comps/z-paging.d.ts b/types/comps/z-paging.d.ts
+index 77bf2a163d8ab203af421456e39c9c3ecaf4011c..eaa7d5a2ea616127fd92617eb0789a542aae2dde 100644
+--- a/types/comps/z-paging.d.ts
++++ b/types/comps/z-paging.d.ts
+@@ -393,6 +393,11 @@ declare interface ZPagingProps {
+    */
+   fetchParams?: Record<string, any>
+ 
++  /**
++   * z-paging的语言，通过 patch 补丁修改，使用 BCP 47 规范
++   */
++  locale?: string;
++
+   // ******************** reload相关配置 ********************
+   /**
+    * z-paging mounted 后自动调用 reload 方法 (mounted 后自动调用接口)

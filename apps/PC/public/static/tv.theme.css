@@ -1,0 +1,69 @@
+:root:not(.theme-dark) {
+  --tv-color-platform-background: #e7e9ee;
+  --tv-color-pane-background: #ffffff;
+  --tv-color-toolbar-button-background-hover: #e7e9ee;
+  --tv-color-toolbar-button-background-expanded: #e7e9ee;
+  /* --tv-color-toolbar-button-background-active: rgb(249, 185, 233); */
+  --tv-color-toolbar-button-background-active-hover: #e7e9ee;
+  --tv-color-toolbar-button-text: #525866;
+  --tv-color-toolbar-button-text-hover: #3d6af2;
+  --tv-color-toolbar-button-text-active: #3d6af2;
+  --tv-color-toolbar-button-text-active-hover: #3d6af2;
+  --tv-color-item-active-text: rgb(6, 6, 255);
+  --tv-color-toolbar-toggle-button-background-active: #3d6af2;
+  /* --tv-color-toolbar-toggle-button-background-active-hover: magenta; */
+  --tv-color-toolbar-divider-background: #f5f7fa;
+  /* --tv-color-toolbar-save-layout-loader: rgb(106, 109, 120); */
+
+  /* --tv-color-popup-background: rgb(241, 188, 225); */
+  --tv-color-popup-element-text: #525866;
+  --tv-color-popup-element-text-hover: #3d6af2;
+  --tv-color-popup-element-background-hover: #e7e9ee;
+  --tv-color-popup-element-divider-background: #ffffff;
+  --tv-color-popup-element-secondary-text: #525866;
+  --tv-color-popup-element-hint-text: #3d6af2;
+  --tv-color-popup-element-text-active: #ffffff;
+  --tv-color-popup-element-background-active: #3d6af2;
+  --tv-color-popup-element-toolbox-text: #525866;
+  --tv-color-popup-element-toolbox-text-hover: #3d6af2;
+  --tv-color-popup-element-toolbox-text-active-hover: #3d6af2;
+  /* --tv-color-popup-element-toolbox-background-hover: rgb(222, 89, 132); */
+  /* --tv-color-popup-element-toolbox-background-active-hover: magenta; */
+}
+
+.theme-dark:root {
+  --tv-color-platform-background: #2b303b;
+  --tv-color-pane-background: #0e121b;
+  --tv-color-toolbar-button-background-hover: #2b303b;
+  --tv-color-toolbar-button-background-expanded: #2b303b;
+  /* --tv-color-toolbar-button-background-active: rgb(249, 185, 233); */
+  --tv-color-toolbar-button-background-active-hover: #2b303b;
+  --tv-color-toolbar-button-text: #cacfd8;
+  --tv-color-toolbar-button-text-hover: #3d6af2;
+  --tv-color-toolbar-button-text-active: #3d6af2;
+  --tv-color-toolbar-button-text-active-hover: #3d6af2;
+  /* --tv-color-item-active-text: rgb(6, 255, 6); */
+  --tv-color-toolbar-toggle-button-background-active: #3d6af2;
+  /* --tv-color-toolbar-toggle-button-background-active-hover: magenta; */
+  --tv-color-toolbar-divider-background: #181b25;
+  /* --tv-color-toolbar-save-layout-loader: rgb(134, 137, 147);  */
+
+  /* --tv-color-popup-background: rgb(241, 188, 225); */
+  --tv-color-popup-element-text: #cacfd8;
+  --tv-color-popup-element-text-hover: #3d6af2;
+  --tv-color-popup-element-background-hover: #2b303b;
+  --tv-color-popup-element-divider-background: #0e121b;
+  --tv-color-popup-element-secondary-text: #cacfd8;
+  --tv-color-popup-element-hint-text: #3d6af2;
+  --tv-color-popup-element-text-active: #ffffff;
+  --tv-color-popup-element-background-active: #3d6af2;
+  --tv-color-popup-element-toolbox-text: #cacfd8;
+  --tv-color-popup-element-toolbox-text-hover: #3d6af2;
+  --tv-color-popup-element-toolbox-text-active-hover: #3d6af2;
+  /* --tv-color-popup-element-toolbox-background-hover: rgb(222, 89, 132); */
+  /* --tv-color-popup-element-toolbox-background-active-hover: magenta; */
+}
+
+.dialog-aRAWUDhF.rounded-aRAWUDhF {
+  border-radius: 0 !important;
+}

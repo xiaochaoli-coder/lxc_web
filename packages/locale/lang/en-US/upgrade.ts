@@ -1,0 +1,21 @@
+export default {
+  newVersionFound: 'New Version Found',
+  newVersion: 'New Version',
+  newFeatures: 'New Features',
+  updateNow: 'Update Now',
+  jumpBrowserDownload: 'Open in browser to download',
+  jumpTestFlightDownload: 'Update via TestFlight',
+  updateLater: 'Not Now',
+  downloadComplete: 'Download Complete',
+  downloading: 'Downloading...',
+  installing: 'Installing...',
+  downloadFailed: 'Download Failed',
+  installFailed: 'Install Failed',
+  parseUpdateLogFailed: 'Failed to parse update log',
+  checkUpdateFailed: 'Failed to check update',
+  downloadUrlEmpty: 'Download URL is empty',
+  installPathEmpty: 'Install file path is empty, please download first',
+  iosNeedAppleId: 'iOS platform requires appleId',
+  openAppStoreFailed: 'Failed to open App Store',
+  canUpdate: 'Updatable'
+}

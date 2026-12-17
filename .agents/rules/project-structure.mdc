@@ -1,0 +1,132 @@
+---
+description: 项目 monorepo 目录结构与约定，便于 Agent 快速定位代码
+alwaysApply: true
+---
+
+# Valulu 项目目录结构
+
+本文档描述本仓库的 monorepo 布局与各子包职责，修改代码时请先确认所在应用/包及约定。
+
+
+
+## 仓库概览
+
+- **包管理**: pnpm workspace（`pnpm-workspace.yaml`）
+- **工作区**: `apps/*`（应用）、`packages/*`（共享包）
+- **命名**: 应用/包在 package.json 中统一为 `@valulu/xxx`
+
+
+
+## 根目录
+
+| 路径/文件 | 说明 |
+|----------|------|
+| `apps/` | 应用（web 端、App 端、邮件等） |
+| `packages/` | 被多个应用复用的库与能力 |
+| `scripts/` | 仓库级脚本（如 sync-version.js） |
+| `patches/` | pnpm 源码修改补丁 |
+| `eslint.config.ts` | 根 ESLint 配置 |
+| **根目录 `package.json`** | 仓库级公共依赖；**子包新增依赖前必须先查此文件**（见下文「依赖与根 package.json」） |
+| `tsconfig.json` / `tsconfig.node.json` | 根 TypeScript 配置 |
+
+
+
+## 应用（apps/）
+
+| 应用 | package name | 说明 |
+|------|--------------|------|
+| PC | `@valulu/pc` | Vue3 + Vite + TDesign |
+| mobile | `@valulu/mobile` | UniApp + Vite + WotDesign |
+| mail | `@valulu/mail` | Vite |
+| skillDocs | `@valulu/skill-docs` | Vitepress |
+| AITradingDocs | `@valulu/ai-trading-docs` | VitePress |
+
+
+
+## 共享包（packages/）
+
+| 包名 | package name | 说明 |
+|------|--------------|------|
+| api | `@valulu/api` | 接口请求封装，按后端业务模块名拆分 |
+| config | `@valulu/config` | 静态配置 |
+| locale | `@valulu/locale` | 多语言文案（按语言与业务模块组织） |
+| svgLibrary | `@valulu/svg-library` | SVG 图标库 |
+| style | `@valulu/style` | 全局样式，如字体大小 |
+| color | `@valulu/color` | 全局颜色，css 变量 |
+| unocssPreset | `@valulu/unocss-preset` | UnoCSS 预设 |
+| guide | `@valulu/guide` | 引导/新手任务等，存富文本 |
+| enums | `@valulu/enums` | 枚举与常量 |
+| terms | `@valulu/terms` | 条款/隐私 |
+| alertTemplate | `@valulu/alert-template` | 告警 / 提示类模板 |
+| onChainTemplate | `@valulu/on-chain-template` | 链上相关模板 |
+| bignumber | `@valulu/bignumber` | 大数运算封装，基于 bignumber.js |
+| mock | `@valulu/mock` | VIP 蒙版下的 mock 数据 |
+
+
+
+## 依赖与根 package.json
+
+- **子项目（`apps/*`、`packages/*`）需要安装某个 npm 依赖时，必须先打开仓库根目录的 `package.json`，检查其 `dependencies` 与 `devDependencies` 是否已声明该包。**
+- **已在根目录存在的依赖**：不要在子包 `package.json` 里再重复声明；在子包脚本或代码中通过 `pnpm exec <命令>`、`pnpm dlx` 或 workspace 提升后的 `node_modules` 使用即可（如根目录已有 `tsx`，子包脚本写 `pnpm exec tsx ...` 即可，勿在子包再加 `tsx`）。
+- **仅单个包使用的依赖**：若根目录没有，再在对应子包的 `package.json` 中添加。
+- **多个包都会用到的依赖**：优先加到根目录 `package.json`，避免多处重复版本。
+
+## 约定与注意
+
+- 应用内不要直接引用其他 app，只引用 packages
+- **数字展示**：涉及金额、价格、大数、百分比等展示与运算时，统一使用 `$b`（来自 `@valulu/bignumber`）处理，避免浮点精度问题并保持格式一致：
+  - **价格**：`$b(value).toPrice()` 或 `$b(value).toPrice({ ellipsis: false, validNumber: 2 })`
+  - **K/M/B/万/亿缩写**：`$b(value).toFormatKMB()` 或 `$b(value).toFormatKMB({ decimalPlaces: 0 })`
+  - **千分位**：`$b(value).toFormat()` / `$b(value).toFormat(2)`
+  - **百分比**：`$b(value).times(100).toFixed(2) + '%'` 或 `$b(value).abs().toFixed(2) + '%'`
+  - **比较与运算**：使用 `$b(a).comparedTo(0)`、`$b(a).minus($b(b))`、`$b(a).gte(0)` 等，勿用原生 `Number` 直接运算大数或金额
+  - PC / mobile 中 `$b` 已配置为自动导入（见各应用 `vite.config.ts` 的 `imports`），无需手动 import；若在非自动导入环境使用，从 `@/utils` 引入 `$b`
+  - **未覆盖场景**：若遇到上述未列出的数字展示或运算场景，请遵循 **bignumber.js** 第三方库的 API 与规范进行处理（优先用 `$b` 包装、避免原生 Number 运算）
+
+
+
+## 多语言
+
+- 简中（zh-CN）
+- 繁中（zh-TW）
+- 英语（en-US）
+- 越语（vi-VN）
+
+当出现多语言需要翻译时，启用 agnets i18n-translator
+
+
+
+## 应用内目录（PC / mobile）
+
+
+
+### PC（apps/PC）
+
+| 路径/文件       | 说明                                        |
+| --------------- | ------------------------------------------- |
+| src/assets/     | 静态资源                                    |
+| src/components/ | 公共组件                                    |
+| src/hooks/      | 公共 hook                                   |
+| src/layouts/    | 布局，参考 nuxt                             |
+| src/plugins/    | 项目插件（多语言，路由，埋点等），参考 nuxt |
+| src/stores/     | store                                       |
+| src/types/      | ts 类型辅助                                 |
+| src/utils/      | 工具库                                      |
+| src/view/       | 页面主文件                                  |
+| tdesign         | TDesign 组件库 css 变量样式覆盖             |
+
+
+
+### mobile（apps/mobile）
+
+| 路径/文件       | 说明                                        |
+| --------------- | ------------------------------------------- |
+| src/components/ | 公共组件                                    |
+| src/hooks/      | 公共 hook                                   |
+| src/layouts/    | 布局，参考 nuxt                             |
+| src/pages/      | 页面主文件                                  |
+| src/plugins/    | 项目插件（多语言，路由，埋点等），参考 nuxt |
+| src/static/     | 静态资源（uniapp 规范）                     |
+| src/stores/     | store                                       |
+| src/types/      | ts 类型辅助                                 |
+| src/utils/      | 工具库                                      |

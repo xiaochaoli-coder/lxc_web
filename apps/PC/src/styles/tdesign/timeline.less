@@ -1,0 +1,37 @@
+.t-timeline {
+  &-item {
+    min-height: unset;
+    &__wrapper {
+      .t-timeline-item {
+        &__dot {
+          width: 8px;
+          height: 8px;
+          border: none;
+          background-color: var(--v-icon-brand-1);
+        }
+        &__tail {
+          height: calc(100% - 16px);
+          border-color: var(--v-bg-brand-1-light);
+          padding-bottom: unset;
+        }
+      }
+    }
+
+    &__content {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+      letter-spacing: 0;
+      color: var(--v-text-500);
+    }
+
+    &--last {
+      .t-timeline-item__tail {
+        display: unset;
+      }
+    }
+  }
+}

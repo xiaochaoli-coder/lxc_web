@@ -1,0 +1,21 @@
+export default {
+  me: '我的',
+  voice: '声音提醒',
+  lang: '语言',
+  theme: '主题设置',
+  terms: '使用条款',
+  privacy: '隐私政策',
+  contact: '联系我们',
+  update: '检查更新',
+  logout: '退出登录',
+  invite: '邀请',
+  inviteCode: '邀请码',
+  myLink: '邀请链接',
+  totalFriends: '好友总数',
+  myReferrals: '我的战绩',
+  friendName: '好友名称',
+  referralTime: '推荐时间',
+  alertSettings: '预警设置',
+  latestVersion: '已是最新版本',
+  about: '关于我们'
+}

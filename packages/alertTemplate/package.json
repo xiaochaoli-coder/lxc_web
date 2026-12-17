@@ -1,0 +1,10 @@
+{
+  "name": "@valulu/alert-template",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "main": "index.ts",
+  "dependencies": {
+    "@valulu/enums": "workspace:*"
+  }
+}

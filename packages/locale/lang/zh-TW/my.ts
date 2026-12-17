@@ -1,0 +1,21 @@
+export default {
+  me: '我的',
+  voice: '聲音提醒',
+  lang: '語言',
+  theme: '主題設置',
+  terms: '使用條款',
+  privacy: '隱私政策',
+  contact: '聯繫我們',
+  update: '檢查更新',
+  logout: '退出登錄',
+  invite: '邀請',
+  inviteCode: '邀請碼',
+  myLink: '邀請鏈接',
+  totalFriends: '好友總數',
+  myReferrals: '我的战绩',
+  friendName: '好友名稱',
+  referralTime: '推薦時間',
+  alertSettings: '預警設置',
+  latestVersion: '已是最新版本',
+  about: '關於我們'
+}

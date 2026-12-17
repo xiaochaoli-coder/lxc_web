@@ -1,0 +1,81 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 35
+    buildToolsVersion '35.0.0'
+    namespace 'com.valuescan.app'
+    defaultConfig {
+        applicationId 'com.valuescan.app'
+        minSdkVersion 21
+        targetSdkVersion 33
+        versionCode 1070100
+        versionName "1.7.1"
+        multiDexEnabled true
+        compileOptions {
+            sourceCompatibility JavaVersion.VERSION_1_8
+            targetCompatibility JavaVersion.VERSION_1_8
+        }
+    }
+    signingConfigs {
+        config {
+            keyAlias '__uni__abb36dd'
+            keyPassword 'xiBTwaEE'
+            storeFile file('app.keystore')
+            storePassword 'xiBTwaEE'
+            v1SigningEnabled true
+            v2SigningEnabled true
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.config
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        release {
+            signingConfig signingConfigs.config
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    aaptOptions {
+        additionalParameters '--auto-add-overlay'
+        ignoreAssetsPattern "!.svn:!.git:.*:!CVS:!thumbs.db:!picasa.ini:!*.scc:*~"
+    }
+
+    android.applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            // 自定义 APK 名称格式
+            def appName = "ValueScan"
+            def buildType = variant.buildType.name   // debug 或 release
+            def version = variant.versionName       // 1.0
+            def date = new Date().format("yyyyMMdd_HHmm")  // 时间戳
+            outputFileName = "${appName}_${buildType}_v${version}_${date}.apk"
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation fileTree(include: ['*.aar'], dir: 'libs')
+    implementation 'androidx.appcompat:appcompat:1.1.0'
+    implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.0.0'
+    implementation 'androidx.core:core:1.6.0'
+    implementation "androidx.fragment:fragment:1.1.0"
+    implementation 'androidx.recyclerview:recyclerview:1.1.0'
+    implementation "com.facebook.fresco:fresco:3.4.0"
+    implementation "com.facebook.fresco:middleware:3.4.0"
+    implementation "com.facebook.fresco:animated-gif:3.4.0"
+    implementation "com.facebook.fresco:webpsupport:3.4.0"
+    implementation "com.facebook.fresco:animated-webp:3.4.0"
+    implementation 'com.github.bumptech.glide:glide:4.9.0'
+    implementation 'com.alibaba:fastjson:1.2.83'
+    implementation 'androidx.webkit:webkit:1.5.0'
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.9.0'
+    implementation "net.lingala.zip4j:zip4j:2.11.5"
+}
+
+
+
+

@@ -1,0 +1,30 @@
+@import '@valulu/style/mixins.uni.less';
+
+.value-scan.wd-config-provider {
+  .wd-dialog__title {
+    .text-body-3b();
+  }
+
+  .wd-dialog__content-text {
+    .text-caption-1();
+  }
+
+  .wd-dialog__actions {
+    padding: 0;
+    display: flex;
+
+    .wd-dialog__actions-btn:not(:last-child) {
+      margin-right: 0;
+    }
+
+    .wd-button {
+      flex: 1;
+      height: 96rpx;
+      .text-body-3b();
+      color: var(--v-text-brand-1);
+      border: none;
+      border-top: 2rpx solid var(--v-border-200);
+      background-color: transparent !important;
+    }
+  }
+}

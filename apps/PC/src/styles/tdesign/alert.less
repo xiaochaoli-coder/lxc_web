@@ -1,0 +1,71 @@
+@import '@valulu/style/mixins.less';
+
+.t-alert {
+  gap: 8px;
+
+  .t-alert__title {
+    .text-caption-1b();
+  }
+
+  .t-alert__description {
+    .text-caption-2();
+  }
+
+  &.t-alert--success {
+    .t-alert__title,
+    .t-alert__description {
+      color: var(--v-state-success-500);
+    }
+
+    .t-alert__close {
+      color: var(--v-state-success-500);
+    }
+  }
+
+  &.t-alert--info {
+    .t-alert__title,
+    .t-alert__description {
+      color: var(--v-text-brand-1);
+    }
+
+    .t-alert__close {
+      color: var(--v-text-brand-1);
+    }
+  }
+
+  &.t-alert--warning {
+    .t-alert__title,
+    .t-alert__description {
+      color: var(--v-state-warning-500);
+    }
+
+    .t-alert__close {
+      color: var(--v-state-warning-500);
+    }
+  }
+
+  &.t-alert--error {
+    .t-alert__title,
+    .t-alert__description {
+      color: var(--v-state-error-500);
+    }
+
+    .t-alert__close {
+      color: var(--v-state-error-500);
+    }
+  }
+
+  .t-alert__content {
+    margin-left: 0;
+  }
+
+  .t-alert__message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  //.t-alert__description {
+  //  height: 20px; // text-caption-1 行高
+  //}
+}

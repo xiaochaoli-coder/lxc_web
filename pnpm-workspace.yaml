@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+
+patchedDependencies:
+  '@tdesign-vue-next/auto-import-resolver@0.1.2': patches/@tdesign-vue-next__auto-import-resolver@0.1.2.patch
+  color-string@2.1.0: patches/color-string@2.1.0.patch
+  tdesign-mobile-vue: patches/tdesign-mobile-vue.patch
+  z-paging: patches/z-paging.patch

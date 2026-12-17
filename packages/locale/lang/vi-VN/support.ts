@@ -1,0 +1,20 @@
+export default {
+  title: 'Hỗ trợ',
+  tip: 'Gặp vấn đề? Hãy để lại tin nhắn và liên hệ với đội ngũ hỗ trợ bất cứ lúc nào!',
+  questionTip: 'Vui lòng mô tả ngắn gọn vấn đề của bạn và để lại thông tin liên hệ, chúng tôi sẽ phản hồi bạn trong thời gian sớm nhất.',
+  uploadImage: 'Tải ảnh lên',
+  uploadTip: 'Vui lòng tải ảnh lên',
+  takePhoto: 'Chụp ảnh',
+  chooseFromAlbum: 'Chọn từ album',
+  contact: 'Thông tin liên hệ',
+  contactTip: 'Để lại email của bạn, chúng tôi sẽ phản hồi cho bạn ngay lập tức',
+  submit: 'Gửi đi',
+  cancel: 'Hủy bỏ',
+  uploadLimit: 'Chỉ có thể tải lên tối đa {0} ảnh!',
+  uploadSize: 'Kích thước ảnh "{0}" không được vượt quá {1}MB!',
+  uploadFailed: 'Tải lên "{0}" thất bại, vui lòng thử lại',
+  uploadedMustBePicture: 'Tệp tải lên phải là ảnh',
+  questionCheck: 'Vui lòng điền mô tả vấn đề',
+  contactCheck: 'Vui lòng điền thông tin liên hệ',
+  contactMailCheck: 'Định dạng email không chính xác, vui lòng nhập lại'
+}

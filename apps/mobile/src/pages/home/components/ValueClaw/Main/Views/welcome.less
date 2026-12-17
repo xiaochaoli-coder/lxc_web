@@ -1,0 +1,132 @@
+@import '@valulu/style/mixins.uni.less';
+
+.welcome {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 64rpx 48rpx 40rpx;
+  overflow: hidden;
+  text-align: center;
+}
+
+.welcome-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32rpx;
+}
+
+.welcome-title {
+  .text-headline-4();
+  flex-shrink: 0;
+  color: var(--v-text-900);
+  margin-bottom: 16rpx;
+}
+
+.welcome-sub {
+  .text-caption-1();
+  flex-shrink: 0;
+  color: var(--v-text-500);
+  margin-bottom: 56rpx;
+  max-width: 840rpx;
+}
+
+.section-divider {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 1000rpx;
+  margin: 0 0 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--v-border-200);
+  }
+}
+
+.divider-label {
+  .text-caption-2();
+  color: var(--v-text-400);
+}
+
+.quick-scroll {
+  flex: 1;
+  width: 100%;
+  height: 0;
+  min-height: 0;
+  max-width: 1000rpx;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  width: 100%;
+  box-sizing: border-box;
+  padding-bottom: 8rpx;
+}
+
+.chip,
+.chip-skeleton {
+  padding: 16rpx 32rpx;
+  border-radius: 40rpx;
+  border: 1px solid var(--v-border-200);
+  background: var(--v-bg-50);
+}
+
+.chip:active {
+  border-color: var(--vc-mode-hover-border);
+}
+
+.chip-text {
+  .text-caption-1();
+  color: var(--v-text-600);
+}
+
+.track-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  width: 100%;
+  box-sizing: border-box;
+  padding-bottom: 8rpx;
+}
+
+.track-card,
+.track-card-skeleton {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 24rpx 32rpx;
+  border: 1px solid var(--v-border-200);
+  border-radius: 16rpx;
+  background: var(--v-bg-50);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.track-card:active {
+  border-color: var(--vc-mode-hover-border);
+}
+
+.track-title {
+  .text-caption-1b();
+  color: var(--v-text-700);
+}
+
+.track-condition {
+  .text-caption-2();
+  color: var(--v-text-500);
+  line-height: 1.6;
+}

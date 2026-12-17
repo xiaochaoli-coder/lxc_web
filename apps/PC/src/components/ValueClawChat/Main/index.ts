@@ -1,0 +1,5 @@
+export { default as MainColumn } from './MainColumn.vue'
+export { default } from './MainColumn.vue'
+export { default as MainFooter } from './MainFooter.vue'
+export { default as MainHeader } from './MainHeader.vue'
+export * from './Views'

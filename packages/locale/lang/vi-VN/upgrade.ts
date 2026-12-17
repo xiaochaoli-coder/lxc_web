@@ -1,0 +1,21 @@
+export default {
+  newVersionFound: 'Phát hiện phiên bản mới',
+  newVersion: 'Phiên bản mới',
+  newFeatures: 'Tính năng mới',
+  updateNow: 'Cập nhật ngay',
+  jumpBrowserDownload: 'Chuyển đến trình duyệt để tải xuống',
+  jumpTestFlightDownload: 'Cập nhật qua TestFlight',
+  updateLater: 'Để sau',
+  downloadComplete: 'Tải xuống hoàn tất',
+  downloading: 'Đang tải xuống...',
+  installing: 'Đang cài đặt...',
+  downloadFailed: 'Tải xuống thất bại',
+  installFailed: 'Cài đặt thất bại',
+  parseUpdateLogFailed: 'Phân tích nhật ký cập nhật thất bại',
+  checkUpdateFailed: 'Kiểm tra cập nhật thất bại',
+  downloadUrlEmpty: 'Địa chỉ tải xuống trống',
+  installPathEmpty: 'Đường dẫn tệp cài đặt trống, vui lòng tải xuống trước',
+  iosNeedAppleId: 'Nền tảng iOS cần cung cấp appleId',
+  openAppStoreFailed: 'Mở App Store thất bại',
+  canUpdate: 'Có thể cập nhật'
+}

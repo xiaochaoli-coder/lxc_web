@@ -1,0 +1,5 @@
+export { default as Chat } from './Chat.vue'
+export { default as Intro } from './Intro.vue'
+export { default as WelcomeDefault } from './WelcomeDefault.vue'
+export { default as WelcomeJob } from './WelcomeJob.vue'
+export { default as WelcomeStrategy } from './WelcomeStrategy.vue'

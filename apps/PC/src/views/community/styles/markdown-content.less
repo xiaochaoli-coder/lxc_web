@@ -1,0 +1,164 @@
+@import '@valulu/style/mixins.less';
+
+.feedback-tips-wrapper {
+  &.markdown-doc-viewer-md {
+    &.markdown-body,
+    .markdown-body {
+      color: var(--v-text-950);
+      .text-body-3();
+      max-width: 920px;
+      font-family: 'Outfit', 'HarmonyOS Sans SC', ui-sans-serif, system-ui, sans-serif;
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 1.25em 0 0.5em;
+        color: var(--v-text-950);
+      }
+
+      h1 {
+        .text-body-2b();
+        margin-top: 0;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--v-border-200);
+      }
+
+      h2 {
+        .text-body-3b();
+      }
+
+      h3 {
+        .text-caption-1b();
+      }
+
+      h4 {
+        .text-caption-1b();
+      }
+
+      p {
+        .text-caption-1();
+        margin: 0.75em 0;
+      }
+
+      a {
+        color: var(--v-text-brand-1);
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
+      ul,
+      ol {
+        margin: 0.5em 0;
+        padding-left: 1.4em;
+        list-style-position: outside;
+        .text-caption-1();
+      }
+
+      // 松散列表（项间有空行）会生成 li > p，配合全局 inside 会导致圆点与正文分行
+      li > p {
+        margin: 0;
+        display: inline;
+      }
+
+      li + li {
+        margin-top: 4px;
+        .text-caption-1();
+      }
+
+      blockquote {
+        margin: 1em 0;
+        padding: 8px 12px;
+        border-left: 4px solid var(--v-border-brand-1);
+        background: var(--v-bg-100);
+        color: var(--v-text-500);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1em 0;
+        .text-caption-1();
+      }
+
+      th,
+      td {
+        border: 1px solid var(--v-bg-150);
+        padding: 8px 10px;
+        text-align: left;
+      }
+
+      th {
+        background: var(--v-bg-100);
+        .text-caption-1b();
+      }
+
+      hr {
+        margin: 1.5em 0;
+        border: none;
+        border-top: 1px solid var(--v-border-200);
+      }
+
+      pre {
+        margin: 1em 0;
+        overflow-x: auto;
+        border-radius: 0;
+        border: 1px solid var(--v-border-200);
+        position: relative;
+      }
+
+      .shiki {
+        padding: 12px 14px;
+      }
+
+      .md-copy-btn {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 4px;
+        background: var(--v-bg-100);
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+
+      pre:hover .md-copy-btn {
+        opacity: 1;
+      }
+
+      code {
+        .text-caption-1();
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+      }
+
+      :not(pre) > code {
+        padding: 2px 6px;
+        border-radius: 0;
+        background: var(--v-bg-100);
+      }
+
+      strong {
+        color: var(--v-text-950);
+      }
+    }
+  }
+}
+
+html[theme-mode='dark'] {
+  .shiki,
+  .shiki span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}

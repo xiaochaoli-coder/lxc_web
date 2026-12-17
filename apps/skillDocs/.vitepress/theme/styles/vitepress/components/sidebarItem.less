@@ -1,0 +1,128 @@
+@supports (height: calc-size(auto, size)) {
+  .VPSidebarItem {
+    .items {
+      /*
+       * 展开动画期间 height 从小变大；若 overflow:visible，子项会画在「当前过渡高度」之外，
+       * 下面兄弟节点仍按较小的中间高度排版 → 文字垂直重叠。必须与默认主题一致保持 hidden。
+       * `.indicator` 用 left:-16px（与 16px 缩进对齐）留在裁剪区内，避免再依赖 visible。
+       */
+      overflow: hidden;
+      transition: height 0.3s ease;
+      height: calc-size(auto, size);
+    }
+
+    &.collapsed .items {
+      display: block;
+      height: 0;
+      overflow: hidden;
+    }
+  }
+}
+
+/**
+ * 侧边栏：顶级 `.group` 不用 border / 大间距分段；子级用缩进 + 左侧竖线区分层级。
+ * 注意：本文件由 `index.less` 包在 `.value-scan` 下，勿再写 `.value-scan` 前缀，否则会编成 `.value-scan .value-scan` 导致选择器无法命中。
+ */
+.VPSidebar {
+  .text {
+    padding: 8px 0;
+  }
+
+  /*
+   * 与左侧 guide 对齐：子级 section 多为 padding-left:16px，indicator 用 -16px 落在 `.items` 裁剪区内，
+   * 又与竖线基本重合；略偏可用 transform 微调。
+   */
+  .VPSidebarItem > .item {
+    isolation: isolate;
+  }
+
+  .indicator {
+    left: -16px;
+    width: 2px;
+    z-index: 1;
+    border-radius: 0;
+  }
+
+  /* 用 #VPSidebarNav 提高优先级，覆盖 VitePress 组件内 scoped 的 `.group + .group` */
+  #VPSidebarNav .group + .group {
+    border: none !important;
+    border-top: none !important;
+    padding-top: 0 !important;
+  }
+
+  @media (min-width: 960px) {
+    #VPSidebarNav .group {
+      padding-top: 0 !important;
+    }
+  }
+
+  .VPSidebarItem.level-0 {
+    padding-bottom: 0px !important;
+  }
+
+  .VPSidebarItem.collapsed.level-0 {
+    padding-bottom: 0px !important;
+  }
+
+  /*
+   * 默认主题里 `level-0` 标题为 700 + text-1，而 config 合并出的纯链接在 DOM 上是 `level-1`（500 + text-2）。
+   * 统一一级目录字重与颜色，避免「身份验证」「接口详情」等比「概述」更粗。
+   * 更高优先级的 :hover / .is-active / .has-active 仍由主题原样覆盖。
+   */
+  .VPSidebarItem.level-0 .text {
+    font-weight: 500 !important;
+    color: var(--vp-c-text-2);
+  }
+
+  /*
+   * VitePress `getSidebarGroups` 会把 config 里连续的「仅 link」项合并成无 `text` 的 `{ items: [...] }`，
+   * DOM 上表现为无 `.item` 标题行的 `section.level-0`，子链接却是 `level-1`。
+   * 这类「合成组」里的一级链接应与「身份验证」「接口详情」等标题左缘对齐，不能按子级缩进。
+   * 仅有「带标题的一级目录」:has(> .item) 下，第一层子项才保留左缩进。
+   */
+  /* 合成组（无标题）：不要左侧竖线，子链与顶级左缘对齐 */
+  .VPSidebarItem.level-0:not(:has(> .item)) > .items {
+    border-left: none !important;
+    padding-left: 0 !important;
+  }
+
+  .VPSidebarItem.level-0:not(:has(> .item)) > .items > .VPSidebarItem.level-1 {
+    padding-left: 0 !important;
+  }
+
+  /* 带标题的一级目录下：整块子列表左侧竖线，区分与标题同级区域 */
+  .VPSidebarItem.level-0:has(> .item) > .items {
+    border-left: 1px solid var(--vp-c-divider) !important;
+    padding-left: 0 !important;
+  }
+
+  .VPSidebarItem.level-0:has(> .item) > .items > .VPSidebarItem.level-1 {
+    padding-left: 16px !important;
+  }
+
+  /* 更深层子列表：每层再增加一条左侧竖线（与默认主题一致，用分隔色） */
+  .VPSidebarItem.level-1 .items,
+  .VPSidebarItem.level-2 .items,
+  .VPSidebarItem.level-3 .items,
+  .VPSidebarItem.level-4 .items,
+  .VPSidebarItem.level-5 .items {
+    border-left: 1px solid var(--vp-c-divider) !important;
+    padding-left: 16px !important;
+  }
+
+  .VPSidebarItem > .items {
+    overflow: hidden !important;
+  }
+
+  /*
+   * 默认主题仅给 level-2～5 的 `.is-active` 显示左侧指示条，level-0/1 仅有蓝字。
+   * 统一为与更深层一致的激活态：品牌色文案 + 左侧条（level-3～5 保持相同变量，避免各层不一致）。
+   */
+  .VPSidebarItem.is-active > .item > .indicator {
+    background-color: var(--vp-c-brand-1) !important;
+  }
+
+  .VPSidebarItem.is-active > .item .link > .text {
+    color: var(--vp-c-brand-1) !important;
+  }
+}

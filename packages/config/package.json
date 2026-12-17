@@ -1,0 +1,11 @@
+{
+  "name": "@valulu/config",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "main": "index.ts",
+  "dependencies": {
+    "@valulu/enums": "workspace:*",
+    "@valulu/svg-library": "workspace:*"
+  }
+}

@@ -1,0 +1,11 @@
+diff --git a/esm/_common/style/mobile/_variables.less b/esm/_common/style/mobile/_variables.less
+index 4601f6c663902f9de2fee716ac435a52c33c2077..c09001f78850d5ae3b5040a100ca610c2fd97736 100644
+--- a/esm/_common/style/mobile/_variables.less
++++ b/esm/_common/style/mobile/_variables.less
+@@ -1,5 +1,5 @@
+ // 公共前缀
+-@prefix: t;
++@prefix: tm;
+ 
+ // 颜色色板
+ @brand-color-1: var(--td-brand-color-1, #f2f3ff);

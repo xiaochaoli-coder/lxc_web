@@ -1,0 +1,361 @@
+{
+  "globalStyle": {
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "ValueScan",
+    "dynamicRpx": true,
+    "rpxCalcMaxDeviceWidth": 500,
+    "rpxCalcBaseDeviceWidth": 375,
+    "rpxCalcIncludeWidth": 750,
+    "app-plus": {
+      "scrollIndicator": "none"
+    }
+  },
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^wd-(.*)": "@wot-ui/ui/components/wd-$1/wd-$1.vue",
+      "^(?!z-paging-refresh|z-paging-load-more)z-paging(.*)": "z-paging/components/z-paging$1/z-paging$1.vue"
+    }
+  },
+  "condition": {
+    "current": 0,
+    "list": [
+      {
+        "name": "home",
+        "path": "pages/home/index"
+      },
+      {
+        "name": "intro",
+        "path": "pages/intro/index"
+      },
+      {
+        "name": "login",
+        "path": "pages/login/login"
+      },
+      {
+        "name": "GEMs",
+        "path": "pages/home/GEMs"
+      },
+      {
+        "name": "token",
+        "path": "pages/token/index",
+        "query": "{\"keyword\":1027}"
+      },
+      {
+        "name": "onChain",
+        "path": "pages/onChain/mainCost"
+      },
+      {
+        "name": "my",
+        "path": "pages/my/index"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "path": "pages/intro/index",
+      "type": "home",
+      "layout": false,
+      "style": {
+        "disableScroll": true
+      }
+    },
+    {
+      "path": "pages/about/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/AITrackingHistory/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/alertSettings/addressLargeTransfer",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/alertSettings/AIAlertMonitoring",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/alertSettings/AIOpportunityMonitoring",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/alertSettings/AIRiskMonitoring",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/alertSettings/fundTracking",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/alertSettings/fundTrackingAdd",
+      "type": "page"
+    },
+    {
+      "path": "pages/alertSettings/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/alertSettings/priceTracking",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/alertSettings/priceTrackingAdd",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/alertSettings/tokenLargeTransfer",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/alertSettings/tokenLargeTransferAdd",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/alertSettings/transactionVolumeTracking",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/alertSettings/transactionVolumeTrackingAdd",
+      "type": "page"
+    },
+    {
+      "path": "pages/benefits/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/categories/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/community/Follow",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/community/Notice",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/community/Personal",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/community/PostArticleEdit",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/community/PostDetail",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/community/PostFeedback",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/community/PostTextImgEdit",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/community/PostVideoEdit",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/community/Topic",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/dataPage/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/devPortal/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/forcePrompt/index",
+      "type": "page"
+    },
+    {
+      "path": "pages/home/index",
+      "type": "page",
+      "layout": false,
+      "style": {
+        "disableScroll": true,
+        "app-plus": {
+          "softinputMode": "adjustResize"
+        }
+      }
+    },
+    {
+      "path": "pages/InvitationRecord/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/invite/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/login/login",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/login/register",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/login/reset",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/notification/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/point/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/rebateRecord/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/search/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/signal/detail",
+      "type": "page"
+    },
+    {
+      "path": "pages/strategyDetail/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/token/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/tour/index",
+      "type": "page"
+    },
+    {
+      "path": "pages/tradeAPI/bind",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/tradeAPI/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/valueClawActivateCode/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/valueClawCredit/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/vip/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/vip/order",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/webView/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/withdraw/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/withdraw/record",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/about/contact/index",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/about/terms/invitePrivacy",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/about/terms/privacy",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/about/terms/terms",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/about/terms/valueClawAgreement",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/about/terms/vipAgreement",
+      "type": "page",
+      "layout": false
+    },
+    {
+      "path": "pages/point/shop/index",
+      "type": "page",
+      "layout": false
+    }
+  ],
+  "subPackages": []
+}

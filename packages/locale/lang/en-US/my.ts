@@ -1,0 +1,21 @@
+export default {
+  me: 'Me',
+  voice: 'Voice',
+  lang: 'Language',
+  theme: 'Theme',
+  terms: 'Terms For Usage',
+  privacy: 'Privacy Policy',
+  contact: 'Contact Us',
+  update: 'Check for Update',
+  logout: 'Logout',
+  invite: 'Invite',
+  inviteCode: 'Invite Code',
+  myLink: 'My link',
+  totalFriends: 'Total Friends',
+  myReferrals: 'My Referrals',
+  friendName: 'Name',
+  referralTime: 'Time',
+  alertSettings: 'Alert Settings',
+  latestVersion: 'Already the latest version',
+  about: 'About Us'
+}

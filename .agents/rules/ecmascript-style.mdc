@@ -1,0 +1,345 @@
+---
+description: ECMAScript（JavaScript/TypeScript）命名、条件判断与代码风格
+globs: "**/*.js, **/*.ts, **/*.vue"
+alwaysApply: true
+---
+
+# ECMAScript 编码风格
+
+本规则与项目 ESLint 配置（`eslint.config.ts`）保持一致，供 AI 与人工参考。
+
+## 变量命名
+
+- 避免单字母变量，使用语义化命名。
+- 表示目录/文件夹时用 `dir`（如 `readdirSync` 的 Dirent）。
+- 表示文件名时用 `file` 或 `filename`。
+
+```javascript
+// ❌ 单字母
+.filter(d => d.isDirectory())
+.filter(f => f.endsWith('.html'))
+
+// ✅ 语义化
+.filter(dir => dir.isDirectory())
+.filter(file => file.endsWith('.html'))
+```
+
+## 命名大小写
+
+- **UpperCamelCase**：class、interface、type、enum、decorator。
+- **lowerCamelCase**：变量、参数、函数、方法、属性。
+- **CONSTANT_CASE**：全局常量、enum 值。
+- **缩写**：当作完整单词，如 `loadHttpUrl` 而非 `loadHTTPURL`。
+- **下划线**：不用 `_` 作为前缀或后缀（未使用参数可用 `_` 占位，linter 常有例外）。
+
+```typescript
+// ✅
+class UserService {}
+interface UserProfile {}
+const MAX_RETRY_COUNT = 3
+function fetchUser() {}
+
+// ❌
+class userService {}        // 应为 PascalCase
+const max_retry_count = 3   // 常量应为 CONSTANT_CASE
+```
+
+## Interface 命名
+
+- 不使用 `I` 前缀，直接用类型名（TS 官方风格）。
+
+```typescript
+// ✅
+interface User {}
+
+// ❌
+interface IUser {}
+```
+
+## 对象字面量简写
+
+- 属性与变量同名时使用简写（`{ name }` 而非 `{ name: name }`）。
+- 对象方法使用简写（`{ foo() {} }` 而非 `{ foo: function() {} }`）。
+
+```javascript
+// ✅
+const name = 'x'
+return { name, greet() { return 'hi' } }
+
+// ❌
+return { name: name, greet: function() { return 'hi' } }
+```
+
+## 类型组织（TypeScript）
+
+- 复杂类型抽到 `type`/`interface`，避免长行内类型。
+- 类型定义优先放在文件上方或独立 `types.ts`。
+
+## 布尔判断（简化）
+
+- **数组/长度**：判断「有元素」用 `if (arr.length)`，判断「空」用 `if (!arr.length)`；不写 `=== 0` 或 `> 0`。
+- **可转布尔的值**：用 `if (x)` / `if (!x)`，不写 `if (x !== null)`、`if (x === true)` 等冗长形式。
+
+```javascript
+// ❌ 冗长
+if (templates.length === 0) { ... }
+if (templates.length > 0) { ... }
+if (template !== null) { ... }
+
+// ✅ 简洁
+if (!templates.length) { ... }
+if (templates.length) { ... }
+if (template) { ... }
+```
+
+## 引号（quotes）
+
+- **单引号**：字符串使用单引号；模板字符串仅在需要插值时使用（与 antfu 默认一致）。
+
+```javascript
+// ✅
+const msg = 'hello'
+const full = `hello, ${name}`
+
+// ❌
+const msg = "hello"
+```
+
+## 变量声明（prefer-const / no-var）
+
+- 能 `const` 不用 `let`；禁用 `var`，统一用 `const`/`let`。
+
+```javascript
+// ✅
+const items = []
+let count = 0
+
+// ❌
+var x = 1
+let items = []  // 未重新赋值应用 const
+```
+
+## 相等判断（eqeqeq）
+
+- 使用 `===`、`!==`，避免 `==`、`!=`。除有意利用类型转换（如 `x == null`）时需加注释说明。
+
+## 分号
+
+- **语句末尾省略分号**（不写尾分号）。
+
+```javascript
+// ❌ 带分号
+const a = 1;
+import path from 'path';
+
+// ✅ 无分号
+const a = 1
+import path from 'path'
+```
+
+## 可选链与空值合并
+
+- 访问可能为 `null`/`undefined` 的属性用可选链 `?.`；默认值用 `??` 而非 `||`（避免 `0`、`''` 被误判）。
+
+```javascript
+// ✅
+const name = user?.profile?.name ?? 'Unknown'
+
+// ❌（0 会被替换）
+const count = config.count || 10
+```
+
+## 提前 return（no-else-return）
+
+- if 分支已 return 时，不再写 else，直接写主逻辑（与 Error First 一致）。
+
+```javascript
+// ✅
+if (!valid) return
+doMainWork()
+
+// ❌
+if (!valid) return
+else doMainWork()
+```
+
+## 路径（path.resolve / path.join）
+
+- **参数完整拆分**：路径片段用多个参数传入，不在单个字符串里写 `'../foo/bar'`，由 `path` 按系统拼接，兼容 Windows 与 Mac。
+
+```javascript
+// ❌ 单字符串多层级
+path.resolve(__dirname, '../dist')
+path.resolve(__dirname, '../../../packages/locale/lang')
+
+// ✅ 多参数拆分
+path.resolve(__dirname, '..', 'dist')
+path.resolve(__dirname, '..', '..', '..', 'packages', 'locale', 'lang')
+```
+
+## 逗号（comma-dangle）
+
+- **不使用尾随逗号**（与 `style/comma-dangle: never` 一致）。
+
+```javascript
+// ❌ 尾随逗号
+const obj = { a: 1, b: 2, }
+const arr = [1, 2, 3,]
+
+// ✅ 无尾随逗号
+const obj = { a: 1, b: 2 }
+const arr = [1, 2, 3]
+```
+
+## Import 顺序
+
+- 外部包在上、内部包在下；同组内按字母序。`type` 导入与 value 合并或单独分组（由 lint --fix 自动处理）。
+
+## 大括号（brace-style）
+
+- 使用 **1tbs**（大括号换行、左括号同行）；单行 if 允许写在同一行（`allowSingleLine: true`，`antfu/if-newline: off`）。
+
+```javascript
+// ✅ 多行
+if (condition) {
+  doSomething()
+}
+
+// ✅ 单行允许
+if (ok) { doSomething() }
+```
+
+## 箭头函数括号（arrow-parens）
+
+- **按需括号**：单参数可省略括号，多参数必须保留（`as-needed`）。
+
+```javascript
+// ✅ 单参数可省略
+arr.map(x => x * 2)
+arr.filter(item => item.active)
+
+// ✅ 多参数必须保留
+arr.reduce((acc, cur) => acc + cur, 0)
+```
+
+## 行尾空格
+
+- 不保留行尾空格；空行和注释行内可包含空格（与 `style/no-trailing-spaces` 一致）。
+
+## Console
+
+- 除 `console.warn`、`console.error` 外，避免使用 `console.log` 等（与 `no-console` 一致）；提交前建议移除或改为 `warn`/`error`。
+
+## 异常处理
+
+- 优先用 `throw new Error()` 而非 `throw 'string'`。
+- 自定义错误可继承 `Error`。
+
+```javascript
+// ✅
+throw new Error('Invalid id')
+
+// ❌
+throw 'Invalid id'
+```
+
+## 异步与 Promise
+
+- **优先使用 `async/await` 与 `try/catch`**，避免 `.then()/.catch()` 链式写法。
+- **无需等待结果的异步调用**（如 `MessagePlugin.success`、`MessagePlugin.error` 等）：在调用后追加 `.then()`，避免 linter 提示「异步函数调用缺少 await」。
+
+```javascript
+// ✅ async/await + try/catch
+async function handleDelete() {
+  try {
+    await api_delete({ apiKey })
+    MessagePlugin.success($t('common.deleteSuccess')).then()
+    emit('success')
+  } catch (err) {
+    console.error(err)
+    MessagePlugin.error($t('message.deleteFailed')).then()
+  }
+}
+
+// ❌ .then() 链式
+api_delete({ apiKey })
+  .then(() => {
+    MessagePlugin.success($t('common.deleteSuccess'))
+    emit('success')
+  })
+  .catch(err => {
+    MessagePlugin.error($t('message.deleteFailed'))
+  })
+```
+
+## 避免魔术数字
+
+- 魔术数字抽成命名常量，提升可读性。
+
+```javascript
+// ✅
+const MAX_RETRY = 3
+if (retries >= MAX_RETRY) return
+
+// ❌
+if (retries >= 3) return
+```
+
+## 圈复杂度（Cyclomatic Complexity）
+
+- 保持函数圈复杂度低，避免过多分支与嵌套。
+- 控制单函数逻辑：少用 `if`/`else if`/`switch` 堆叠，优先拆分为小函数或表驱动。
+- 避免深层嵌套（超过 3 层）：用 early return 提前退出，或提取子函数。
+
+```javascript
+// ❌ 圈复杂度过高、嵌套深
+function process(data) {
+  if (data) {
+    if (data.valid) {
+      if (data.items?.length) {
+        for (const item of data.items) {
+          if (item.active) {
+            // 深层逻辑...
+          }
+        }
+      }
+    }
+  }
+}
+
+// ✅ 提前返回 + 小函数拆分
+function process(data) {
+  if (!data?.valid || !data.items?.length) return
+  data.items.filter(item => item.active).forEach(handleItem)
+}
+function handleItem(item) { /* 单职责 */ }
+```
+
+## Error First
+
+- 优先处理异常/边界，再处理正常路径。
+- 使用 guard clause（卫语句）尽早 return，减少 else 嵌套。
+
+```javascript
+// ❌ 正常路径在前，嵌套 else
+async function fetchUser(id) {
+  if (id) {
+    const user = await api.getUser(id)
+    if (user) {
+      return user
+    } else {
+      throw new Error('Not found')
+    }
+  } else {
+    throw new Error('Invalid id')
+  }
+}
+
+// ✅ Error First：先校验，再正常逻辑
+async function fetchUser(id) {
+  if (!id) throw new Error('Invalid id')
+  const user = await api.getUser(id)
+  if (!user) throw new Error('Not found')
+  return user
+}
+```

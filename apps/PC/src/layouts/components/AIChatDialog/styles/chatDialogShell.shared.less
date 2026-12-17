@@ -1,0 +1,243 @@
+/**
+ * 与 [AIChatDialog/index.vue] 壳层样式一致，供 ValueClaw 等复用；修改时请与 AI 侧视觉对齐。
+ */
+@import '@valulu/style/mixins.less';
+@import '@/styles/mixin';
+
+.ai-chat-dialog {
+  position: fixed;
+  z-index: 50;
+  background: var(--v-bg-dialog-000);
+  border: 1px solid var(--v-border-200);
+  box-shadow: var(--td-shadow-1);
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+
+  &.is-dragging {
+    user-select: none;
+    * {
+      pointer-events: none;
+    }
+  }
+
+  &.is-resizing {
+    user-select: none;
+    * {
+      pointer-events: none;
+    }
+  }
+}
+
+.dialog-header {
+  position: relative;
+  z-index: 11;
+  background: var(--v-bg-brand-1-light);
+  border-bottom: 1px solid var(--v-border-brand-1-light);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    pointer-events: none;
+  }
+
+  .sidebar-toggle-slot {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    max-width: 0;
+    min-width: 0;
+    margin-right: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateX(-12px);
+    pointer-events: none;
+    transition:
+      max-width 0.28s ease,
+      opacity 0.22s ease,
+      transform 0.28s ease,
+      margin-right 0.28s ease;
+
+    &--open {
+      max-width: 48px;
+      margin-right: 16px;
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sidebar-toggle-slot {
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  .sidebar-toggle-btn {
+    flex-shrink: 0;
+    pointer-events: inherit;
+  }
+
+  .header-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .header-title {
+    .text-body-3b();
+    color: var(--v-text-brand-1);
+  }
+
+  .header-subtitle {
+    .text-caption-2();
+    color: var(--v-text-600);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    pointer-events: auto;
+  }
+
+  .action-btn {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+  }
+}
+
+.dialog-body {
+  display: flex;
+  flex-direction: column;
+  height: var(--body-height);
+  overflow: hidden;
+}
+
+.dialog-body-inner {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.narrow-drawer-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+@sidebar-backdrop-ms: 0.3s;
+@sidebar-backdrop-ease: ease;
+
+.sidebar-drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 24;
+  background: var(--td-mask-active, rgba(0, 0, 0, 0.45));
+  opacity: 1;
+  transition: opacity @sidebar-backdrop-ms @sidebar-backdrop-ease;
+
+  &--fade-out {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.sidebar-drawer-backdrop-enter-active,
+.sidebar-drawer-backdrop-leave-active {
+  transition: opacity @sidebar-backdrop-ms @sidebar-backdrop-ease;
+}
+
+.sidebar-drawer-backdrop-enter-from,
+.sidebar-drawer-backdrop-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-drawer-backdrop {
+    transition-duration: 0.01ms !important;
+  }
+
+  .sidebar-drawer-backdrop-enter-active,
+  .sidebar-drawer-backdrop-leave-active {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.wide-sidebar-rail {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 0;
+  min-width: 0;
+  max-width: 0;
+  overflow: hidden;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  transition:
+    width 0.3s ease,
+    min-width 0.3s ease,
+    max-width 0.3s ease;
+  pointer-events: none;
+
+  &--open {
+    width: 200px;
+    min-width: 200px;
+    max-width: 200px;
+    pointer-events: auto;
+  }
+}
+
+.wide-sidebar-rail-inner {
+  box-sizing: border-box;
+  width: 200px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  border-right: 1px solid var(--v-border-200);
+}
+
+.wide-sidebar-rail--open .wide-sidebar-rail-inner {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wide-sidebar-rail {
+    transition-duration: 0.01ms !important;
+  }
+
+  .wide-sidebar-rail-inner {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,24 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="chain-light (3) 1" clip-path="url(#clip0_1025_4226)">
+<path id="Vector" d="M0 20C0 31.0457 8.95431 40 20 40C31.0457 40 40 31.0457 40 20C40 8.95431 31.0457 0 20 0C8.95431 0 0 8.95431 0 20Z" fill="#121212"/>
+<path id="Vector_2" d="M29.0625 10.4688H10.9375V29.5312H29.0625V10.4688Z" fill="#121212"/>
+<g id="Mask group">
+<mask id="mask0_1025_4226" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="10" y="10" width="19" height="20">
+<g id="Group">
+<path id="Vector_3" d="M28.9792 10.5176H10.9375V29.3666H28.9792V10.5176Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_1025_4226)">
+<g id="Group_2">
+<path id="Vector_4" d="M25.9212 29.3666H10.9375V13.5762H14.3658V26.3063H25.9212V29.3651V29.3666Z" fill="white"/>
+<path id="Vector_5" d="M25.9212 16.6347C27.6101 16.6347 28.9791 15.2653 28.9791 13.5762C28.9791 11.887 27.6101 10.5176 25.9212 10.5176C24.2323 10.5176 22.863 11.887 22.863 13.5762C22.863 15.2653 24.2323 16.6347 25.9212 16.6347Z" fill="white"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_1025_4226">
+<rect width="40" height="40" fill="white"/>
+</clipPath>
+</defs>
+</svg>

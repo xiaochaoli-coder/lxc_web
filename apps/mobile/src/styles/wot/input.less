@@ -1,0 +1,29 @@
+@import '@valulu/style/mixins.uni.less';
+
+.value-scan.wd-config-provider {
+  .wd-input {
+    border: 2rpx solid var(--v-border-200) !important;
+    .text-caption-1() !important;
+    height: 72rpx !important;
+    background-color: unset !important;
+
+    &.is-compact {
+      padding: var(--wot-input-padding);
+    }
+  }
+
+  .wd-input[size='large'] {
+    height: 96rpx !important;
+  }
+
+  [size='large'] .wd-input__inner {
+    .text-body-3() !important;
+    height: inherit;
+  }
+
+  .wd-input__inner {
+    .text-caption-1() !important;
+    color: var(--v-text-950) !important;
+    height: inherit;
+  }
+}

@@ -1,0 +1,17 @@
+.text-overflow-ellipsis(@line: 1) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  & when (@line = 1) {
+    // 单行情况
+    white-space: nowrap;
+  }
+
+  & when (@line > 1) {
+    // 多行情况
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: @line;
+    white-space: normal;
+  }
+}

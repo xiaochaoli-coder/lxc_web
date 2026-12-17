@@ -1,0 +1,21 @@
+.t-tabs {
+  background-color: unset;
+
+  &__nav-item {
+    &.t-is-active:not(:last-child) {
+      margin-right: 16px;
+    }
+
+    &:not(.t-is-active):not(:last-child) {
+      &::after {
+        content: '';
+        width: 16px;
+      }
+    }
+  }
+
+  &__nav-item-wrapper {
+    padding: 0 16px;
+    background-color: transparent !important;
+  }
+}

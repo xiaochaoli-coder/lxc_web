@@ -1,0 +1,176 @@
+/**
+ * 与 [AIChatMessagePanel.vue] 消息区/底栏一致，供 ValueClaw 等复用。
+ */
+@import '@valulu/style/mixins.less';
+@import '@/styles/mixin';
+
+.dialog-main-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.messages-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  .scrollbar();
+
+  .message-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .message-row {
+    display: flex;
+    gap: 8px;
+
+    &.user {
+      flex-direction: row-reverse;
+      padding-left: calc(28px + 8px);
+    }
+
+    &.bot {
+      padding-right: calc(28px + 8px);
+    }
+  }
+
+  .msg-enter-active {
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .msg-enter-from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .msg-content-wrap {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .msg-stack {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 100%;
+    width: fit-content;
+  }
+
+  .message-row.user .msg-stack {
+    align-self: flex-end;
+    align-items: flex-end;
+  }
+
+  .msg-bubble {
+    padding: 8px 12px;
+    border-radius: 8px;
+    .text-caption-1();
+    line-height: 22px;
+
+    &.bot {
+      background: var(--v-bg-100);
+      color: var(--v-text-800);
+      border-top-left-radius: 0;
+    }
+
+    .msg-stream-note {
+      .text-caption-1();
+      color: var(--v-text-500);
+    }
+
+    &.user {
+      background: var(--v-bg-brand-1);
+      color: var(--v-text-static-0);
+      align-self: flex-end;
+      border-top-right-radius: 0;
+    }
+  }
+
+  .msg-time {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 4px;
+    white-space: nowrap;
+    .text-caption-2();
+    color: var(--v-text-400);
+    padding: 0 4px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.15s ease,
+      visibility 0.15s ease;
+    z-index: 1;
+  }
+
+  .message-row.user .msg-time {
+    left: auto;
+    right: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .msg-stack:hover .msg-time {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .msg-time {
+      position: static;
+      margin-top: 4px;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+  }
+
+  .user .msg-content-wrap {
+    align-items: flex-end;
+  }
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: currentColor;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.dialog-footer {
+  padding: 16px;
+  flex-shrink: 0;
+
+  .footer-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    padding-bottom: 8px;
+  }
+
+  .footer-disclaimer {
+    margin-top: 4px;
+    .text-caption-2();
+    color: var(--v-text-300);
+    text-align: center;
+  }
+}

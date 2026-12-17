@@ -1,0 +1,28 @@
+@import '@valulu/style/mixins.uni.less';
+
+.value-scan.wd-config-provider {
+  --inner-distance: 16rpx;
+
+  .wd-tabs {
+    background: unset;
+  }
+
+  .wd-tabs__nav-container {
+    padding: 0 var(--inner-distance);
+  }
+
+  .wd-tabs__nav {
+    background: unset;
+    border-bottom: 2rpx solid var(--v-border-200);
+  }
+
+  .wd-tabs__nav-item {
+    .text-body-3();
+  }
+
+  .wd-tabs__line {
+    border-radius: 0;
+    bottom: -2rpx;
+    left: var(--inner-distance);
+  }
+}

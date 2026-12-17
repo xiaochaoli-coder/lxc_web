@@ -1,0 +1,21 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="zksync_logo_dark" clip-path="url(#clip0_1007_3900)">
+<g id="Clip path group">
+<mask id="mask0_1007_3900" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-1" y="6" width="133" height="28">
+<g id="A">
+<path id="Vector" d="M-0.263184 6H131.946V33.4274H-0.263184V6Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_1007_3900)">
+<g id="Group">
+<path id="Vector_2" d="M-0.263184 19.4789L11.2289 8L11.2252 13.7426L22.7105 13.7495L11.2205 22.3568L11.2158 30.9705L-0.263184 19.4789ZM39.9352 19.5016L28.4437 30.9805L28.4468 25.2379L16.9616 25.2311L28.4516 16.6237L28.4568 8.01L39.9352 19.5016Z" fill="black"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_1007_3900">
+<rect width="40" height="40" fill="white"/>
+</clipPath>
+</defs>
+</svg>
